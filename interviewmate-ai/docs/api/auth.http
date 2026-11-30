@@ -1,0 +1,94 @@
+@baseUrl = http://localhost:5000/api
+@contentType = application/json
+
+### Health Check
+GET {{baseUrl}}/health
+
+### 1. Register a new user
+# @name registerUser
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "Aarav Sharma",
+  "email": "aarav.sharma@example.com",
+  "password": "Password123",
+  "targetRole": "Full Stack Engineer",
+  "experienceLevel": "Mid-Level",
+  "bio": "Building scalable web applications with React and Node.js."
+}
+
+### 2. Login user
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "aarav.sharma@example.com",
+  "password": "Password123"
+}
+
+### Capture token from login response
+@authToken = {{loginUser.response.body.data.token}}
+
+### 3. Get current authenticated user (/me)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{authToken}}
+
+### 4. Update user profile
+PUT {{baseUrl}}/users/profile
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Aarav K. Sharma",
+  "targetRole": "Senior Backend Engineer",
+  "experienceLevel": "Senior",
+  "bio": "Focused on distributed systems, Node.js, and cloud-native APIs.",
+  "avatar": "https://example.com/avatars/aarav.png"
+}
+
+### 5. Change password
+PUT {{baseUrl}}/users/change-password
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "currentPassword": "Password123",
+  "newPassword": "NewPassword456"
+}
+
+### 6. Login with new password
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "aarav.sharma@example.com",
+  "password": "NewPassword456"
+}
+
+### 7. Login with wrong password (expects 401 Invalid credentials)
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "aarav.sharma@example.com",
+  "password": "WrongPassword999"
+}
+
+### 8. Validation error check on register (expects 400 with field-level errors)
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "A",
+  "email": "not-an-email",
+  "password": "short"
+}
+
+### 9. Access protected route without token (expects 401)
+GET {{baseUrl}}/auth/me
+
+### 10. Access protected route with invalid token (expects 401)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer invalid.jwt.token
