@@ -61,3 +61,68 @@ Requirements:
 }
 `.trim();
 };
+
+export const EVALUATION_SYSTEM_INSTRUCTION = [
+  'You are an objective senior engineering interviewer evaluating a candidate mock interview.',
+  'Always respond with valid raw JSON only. Never wrap output in markdown fences or include extra prose.',
+  'Grade rigorously against the expected key points. For skipped or empty answers, assign 0 across all criteria and still provide a clear, concise idealAnswer.',
+].join(' ');
+
+export const buildEvaluationPrompt = ({ interview, items }) => {
+  const formattedItems = items.map((item) => ({
+    order: item.order,
+    questionId: item.questionId,
+    topic: item.topic,
+    questionText: item.questionText,
+    expectedKeyPoints: item.expectedKeyPoints,
+    skipped: item.skipped,
+    answerText: item.skipped || !item.answerText ? '(SKIPPED / NO ANSWER PROVIDED)' : item.answerText,
+  }));
+
+  return `
+Evaluate the following mock interview session:
+- Target Job Role: ${interview.jobRole}
+- Category: ${interview.category}
+- Difficulty: ${interview.difficulty}
+- Total Questions: ${items.length}
+
+Questions and Candidate Responses:
+${JSON.stringify(formattedItems, null, 2)}
+
+Evaluation Instructions:
+1. Evaluate EVERY question in the list above and include one entry per questionId in "questionEvaluations".
+2. Score each of the 4 criteria on a 0 to 10 scale (decimals allowed, e.g., 7.5):
+   - "technicalCorrectness": factual accuracy and soundness
+   - "relevance": directly answers what was asked
+   - "conceptualUnderstanding": depth of underlying reasoning and trade-offs
+   - "communication": clarity, structure, and conciseness
+3. For any skipped or empty answer:
+   - Set "score" and all 4 "criteriaBreakdown" values to 0.
+   - Still provide constructive "feedback" noting the question was skipped, 1-2 "improvements", and a strong "idealAnswer".
+4. Always provide a concise, high-quality "idealAnswer" for every question.
+5. Synthesize overall "summary" (2-4 sentences), "strengths" (2-5 bullet strings), "weaknesses" (2-5 bullet strings), and "recommendedTopics" (3-6 focused study topics).
+6. Output ONLY a single JSON object matching this exact schema:
+{
+  "summary": "string",
+  "strengths": ["string"],
+  "weaknesses": ["string"],
+  "recommendedTopics": ["string"],
+  "questionEvaluations": [
+    {
+      "questionId": "string",
+      "score": 0,
+      "feedback": "string",
+      "idealAnswer": "string",
+      "strengths": ["string"],
+      "improvements": ["string"],
+      "criteriaBreakdown": {
+        "technicalCorrectness": 0,
+        "relevance": 0,
+        "conceptualUnderstanding": 0,
+        "communication": 0
+      }
+    }
+  ]
+}
+`.trim();
+};

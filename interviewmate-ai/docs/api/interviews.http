@@ -84,3 +84,11 @@ Content-Type: {{contentType}}
   "timeTaken": 10,
   "skipped": false
 }
+
+### 10. Evaluate Completed Interview with Gemini (idempotent)
+POST {{baseUrl}}/interviews/{{interviewId}}/evaluate
+Authorization: Bearer {{authToken}}
+
+### 11. Fetch Final Evaluation Report
+GET {{baseUrl}}/interviews/{{interviewId}}/report
+Authorization: Bearer {{authToken}}
