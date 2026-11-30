@@ -1,0 +1,86 @@
+@baseUrl = http://localhost:5000/api
+@contentType = application/json
+
+### 1. Login to get JWT token
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "aarav.sharma@example.com",
+  "password": "Password123"
+}
+
+### Capture token
+@authToken = {{loginUser.response.body.data.token}}
+
+### 2. Create Interview & Generate AI Questions
+# @name createInterview
+POST {{baseUrl}}/interviews
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "jobRole": "Full Stack Engineer",
+  "category": "Technical",
+  "difficulty": "Medium",
+  "totalQuestions": 5,
+  "timePerQuestion": 120
+}
+
+### Capture created interview & first question IDs
+@interviewId = {{createInterview.response.body.data.interview.id}}
+@firstQuestionId = {{createInterview.response.body.data.questions[0].id}}
+@secondQuestionId = {{createInterview.response.body.data.questions[1].id}}
+
+### 3. Get Interview by ID (owner access, excludes expectedKeyPoints)
+GET {{baseUrl}}/interviews/{{interviewId}}
+Authorization: Bearer {{authToken}}
+
+### 4. Start Interview Session (idempotent)
+POST {{baseUrl}}/interviews/{{interviewId}}/start
+Authorization: Bearer {{authToken}}
+
+### 5. Upsert Answer for Question 1
+PUT {{baseUrl}}/interviews/{{interviewId}}/answers
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "questionId": "{{firstQuestionId}}",
+  "answerText": "To scale a high-throughput API, I combine stateless horizontal scaling, Redis caching, and indexed database queries.",
+  "timeTaken": 48,
+  "skipped": false
+}
+
+### 6. Skip Question 2
+PUT {{baseUrl}}/interviews/{{interviewId}}/answers
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "questionId": "{{secondQuestionId}}",
+  "answerText": "",
+  "timeTaken": 12,
+  "skipped": true
+}
+
+### 7. Get Live Session Progress (for resume / refresh)
+GET {{baseUrl}}/interviews/{{interviewId}}/session
+Authorization: Bearer {{authToken}}
+
+### 8. Finish Interview (auto-marks remaining unanswered questions as skipped)
+POST {{baseUrl}}/interviews/{{interviewId}}/finish
+Authorization: Bearer {{authToken}}
+
+### 9. Attempt Answer After Finish (expects 400 rejection)
+PUT {{baseUrl}}/interviews/{{interviewId}}/answers
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+  "questionId": "{{firstQuestionId}}",
+  "answerText": "Late answer after completion",
+  "timeTaken": 10,
+  "skipped": false
+}
