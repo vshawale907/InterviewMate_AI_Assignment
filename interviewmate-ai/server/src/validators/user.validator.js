@@ -44,17 +44,17 @@ export const changePasswordValidator = [
     .notEmpty()
     .withMessage('Current password is required')
     .isString()
-    .withMessage('Current password must be a string'),
+    .withMessage('Current password must be a string')
+    .matches(/^\d{8,128}$/)
+    .withMessage('Current password must contain only digits (8 to 128 digits)'),
 
   body('newPassword')
     .notEmpty()
     .withMessage('New password is required')
     .isString()
     .withMessage('New password must be a string')
-    .isLength({ min: 8, max: 128 })
-    .withMessage('New password must be between 8 and 128 characters')
-    .matches(/^(?=.*[A-Za-z])(?=.*\d).+$/)
-    .withMessage('New password must contain at least one letter and one number')
+    .matches(/^\d{8,128}$/)
+    .withMessage('New password must contain only digits (8 to 128 digits)')
     .custom((value, { req }) => {
       if (value === req.body.currentPassword) {
         throw new Error('New password must be different from current password');

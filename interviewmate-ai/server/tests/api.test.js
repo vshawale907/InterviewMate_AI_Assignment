@@ -108,7 +108,7 @@ describe('InterviewMate AI Backend Integration Tests', () => {
   });
 
   describe('Auth Endpoints (register, login, protect)', () => {
-    test('POST /api/auth/register rejects invalid inputs', async () => {
+    test('POST /api/auth/register rejects invalid inputs and non-integer passwords', async () => {
       const res = await request(app).post('/api/auth/register').send({
         name: 'A',
         email: 'not-an-email',
@@ -116,13 +116,20 @@ describe('InterviewMate AI Backend Integration Tests', () => {
       });
       expect(res.status).toBe(400);
       expect(res.body.success).toBe(false);
+
+      const nonDigits = await request(app).post('/api/auth/register').send({
+        name: 'Alice Candidate',
+        email: 'alice.letters@example.com',
+        password: 'Password123',
+      });
+      expect(nonDigits.status).toBe(400);
     });
 
-    test('POST /api/auth/register creates User A and returns JWT without exposing password', async () => {
+    test('POST /api/auth/register creates User A with integer password and hides password', async () => {
       const res = await request(app).post('/api/auth/register').send({
         name: 'Alice Candidate',
         email: 'alice@example.com',
-        password: 'Password123',
+        password: '12345678',
         targetRole: 'Backend Developer',
       });
       expect(res.status).toBe(201);
@@ -138,21 +145,33 @@ describe('InterviewMate AI Backend Integration Tests', () => {
       const res = await request(app).post('/api/auth/register').send({
         name: 'Alice Duplicate',
         email: 'alice@example.com',
-        password: 'Password123',
+        password: '12345678',
       });
       expect(res.status).toBe(409);
     });
 
-    test('POST /api/auth/login succeeds with valid credentials and fails with wrong password', async () => {
+    test('POST /api/auth/login enforces integer passwords and authenticates valid credentials', async () => {
+      const nonDigits = await request(app).post('/api/auth/login').send({
+        email: 'alice@example.com',
+        password: 'Password123',
+      });
+      expect(nonDigits.status).toBe(400);
+
+      const tooShort = await request(app).post('/api/auth/login').send({
+        email: 'alice@example.com',
+        password: '1234567',
+      });
+      expect(tooShort.status).toBe(400);
+
       const bad = await request(app).post('/api/auth/login').send({
         email: 'alice@example.com',
-        password: 'WrongPassword123',
+        password: '87654321',
       });
       expect(bad.status).toBe(401);
 
       const ok = await request(app).post('/api/auth/login').send({
         email: 'alice@example.com',
-        password: 'Password123',
+        password: '12345678',
       });
       expect(ok.status).toBe(200);
       expect(ok.body.data.token).toBeTruthy();
@@ -180,7 +199,7 @@ describe('InterviewMate AI Backend Integration Tests', () => {
       const resB = await request(app).post('/api/auth/register').send({
         name: 'Bob Intruder',
         email: 'bob@example.com',
-        password: 'Password123',
+        password: '12345678',
       });
       tokenB = resB.body.data.token;
     });

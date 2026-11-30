@@ -25,7 +25,7 @@ const EXPERIENCE_OPTIONS = [
   { value: 'Staff / Lead', label: 'Staff / Lead' },
 ];
 
-const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+const PASSWORD_REGEX = /^\d{8,128}$/;
 
 const isValidHttpUrl = (value) => {
   if (!value) return true;
@@ -148,12 +148,14 @@ export const ProfilePage = () => {
 
     if (!pwForm.currentPassword) {
       nextErrors.currentPassword = 'Current password is required';
+    } else if (!PASSWORD_REGEX.test(pwForm.currentPassword)) {
+      nextErrors.currentPassword = 'Password must contain only digits (minimum 8 digits)';
     }
 
     if (!pwForm.newPassword) {
       nextErrors.newPassword = 'New password is required';
     } else if (!PASSWORD_REGEX.test(pwForm.newPassword)) {
-      nextErrors.newPassword = 'Must be at least 8 characters with 1 letter and 1 number';
+      nextErrors.newPassword = 'Must contain only digits (minimum 8 digits)';
     } else if (pwForm.newPassword === pwForm.currentPassword) {
       nextErrors.newPassword = 'New password must be different from current password';
     }
@@ -364,7 +366,9 @@ export const ProfilePage = () => {
                   label="Current password"
                   name="currentPassword"
                   type="password"
+                  inputMode="numeric"
                   autoComplete="current-password"
+                  placeholder="Enter 8+ digit numeric password"
                   value={pwForm.currentPassword}
                   onChange={handlePwChange}
                   error={pwErrors.currentPassword}
@@ -376,8 +380,9 @@ export const ProfilePage = () => {
                   label="New password"
                   name="newPassword"
                   type="password"
+                  inputMode="numeric"
                   autoComplete="new-password"
-                  placeholder="Min 8 chars, 1 number"
+                  placeholder="Min 8 digits (numbers only)"
                   value={pwForm.newPassword}
                   onChange={handlePwChange}
                   error={pwErrors.newPassword}
@@ -389,6 +394,7 @@ export const ProfilePage = () => {
                   label="Confirm new password"
                   name="confirmNewPassword"
                   type="password"
+                  inputMode="numeric"
                   autoComplete="new-password"
                   value={pwForm.confirmNewPassword}
                   onChange={handlePwChange}

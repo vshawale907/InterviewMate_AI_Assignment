@@ -9,7 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { parseApiError } from '../utils/errorParser';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+const PASSWORD_REGEX = /^\d{8,128}$/;
 
 const EXPERIENCE_OPTIONS = [
   { value: 'Student / Fresher', label: 'Student / Fresher' },
@@ -54,7 +54,7 @@ export const RegisterPage = () => {
     if (!form.password) {
       nextErrors.password = 'Password is required';
     } else if (!PASSWORD_REGEX.test(form.password)) {
-      nextErrors.password = 'Must be at least 8 characters with 1 letter and 1 number';
+      nextErrors.password = 'Password must contain only digits (minimum 8 digits)';
     }
 
     if (form.confirmPassword !== form.password) {
@@ -182,8 +182,9 @@ export const RegisterPage = () => {
                 label="Password"
                 name="password"
                 type={showPassword ? 'text' : 'password'}
+                inputMode="numeric"
                 autoComplete="new-password"
-                placeholder="Min 8 chars, 1 number"
+                placeholder="Min 8 digits (numbers only)"
                 value={form.password}
                 onChange={handleChange}
                 error={errors.password}
@@ -205,8 +206,9 @@ export const RegisterPage = () => {
                 label="Confirm password"
                 name="confirmPassword"
                 type={showPassword ? 'text' : 'password'}
+                inputMode="numeric"
                 autoComplete="new-password"
-                placeholder="Re-enter password"
+                placeholder="Re-enter digits"
                 value={form.confirmPassword}
                 onChange={handleChange}
                 error={errors.confirmPassword}

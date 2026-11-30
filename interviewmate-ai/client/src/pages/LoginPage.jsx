@@ -9,6 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { parseApiError } from '../utils/errorParser';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASSWORD_REGEX = /^\d{8,128}$/;
 
 export const LoginPage = () => {
   const { login } = useAuth();
@@ -32,6 +33,8 @@ export const LoginPage = () => {
 
     if (!form.password) {
       nextErrors.password = 'Password is required';
+    } else if (!PASSWORD_REGEX.test(form.password)) {
+      nextErrors.password = 'Password must contain only digits (minimum 8 digits)';
     }
 
     setErrors(nextErrors);
@@ -117,8 +120,9 @@ export const LoginPage = () => {
               label="Password"
               name="password"
               type={showPassword ? 'text' : 'password'}
+              inputMode="numeric"
               autoComplete="current-password"
-              placeholder="Enter your password"
+              placeholder="Enter 8+ digit numeric password"
               value={form.password}
               onChange={handleChange}
               error={errors.password}

@@ -46,7 +46,7 @@ Authorization: Bearer <jwt_token>
 {
   "name": "Alex Rivera",
   "email": "alex@example.com",
-  "password": "Password123",
+  "password": "12345678",
   "targetRole": "Backend Developer",
   "experienceLevel": "Junior (0-2 yrs)",
   "bio": "Node.js and PostgreSQL developer"
@@ -80,7 +80,7 @@ Authorization: Bearer <jwt_token>
 ```json
 {
   "email": "alex@example.com",
-  "password": "Password123"
+  "password": "12345678"
 }
 ```
 - **Response (`200 OK`)**: `{ success: true, message: "Login successful", data: { token, user } }`
@@ -115,8 +115,8 @@ Authorization: Bearer <jwt_token>
 - **Request Body**:
 ```json
 {
-  "currentPassword": "Password123",
-  "newPassword": "NewPassword456"
+  "currentPassword": "12345678",
+  "newPassword": "87654321"
 }
 ```
 - **Response (`200 OK`)**: `{ success: true, message: "Password updated successfully", data: null }`
