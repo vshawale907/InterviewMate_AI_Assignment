@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 export const INTERVIEW_CATEGORIES = ['Technical', 'HR', 'DSA', 'DBMS', 'OOPS'];
 export const INTERVIEW_DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
 export const INTERVIEW_STATUSES = ['created', 'in_progress', 'completed', 'evaluated'];
+export const EVALUATION_STATUSES = ['idle', 'evaluating', 'completed', 'failed'];
 
 const interviewSchema = new mongoose.Schema(
   {
@@ -53,6 +54,15 @@ const interviewSchema = new mongoose.Schema(
       enum: INTERVIEW_STATUSES,
       default: 'created',
     },
+    evaluationStatus: {
+      type: String,
+      enum: EVALUATION_STATUSES,
+      default: 'idle',
+    },
+    evaluationError: {
+      type: String,
+      default: '',
+    },
     startedAt: {
       type: Date,
       default: null,
@@ -74,5 +84,8 @@ const interviewSchema = new mongoose.Schema(
 );
 
 interviewSchema.index({ user: 1, createdAt: -1 });
+interviewSchema.index({ user: 1, status: 1 });
+interviewSchema.index({ user: 1, category: 1 });
+interviewSchema.index({ user: 1, difficulty: 1 });
 
 export const Interview = mongoose.model('Interview', interviewSchema);

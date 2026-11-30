@@ -1,12 +1,13 @@
+import mongoose from 'mongoose';
 import { Answer } from '../models/Answer.js';
-import { Interview } from '../models/Interview.js';
+import { Interview, INTERVIEW_CATEGORIES, INTERVIEW_DIFFICULTIES } from '../models/Interview.js';
 import { Question } from '../models/Question.js';
 import { AppError } from '../utils/AppError.js';
 import { generateInterviewQuestions } from './questionGenerator.service.js';
 
 const CLOSED_STATUSES = new Set(['completed', 'evaluated']);
 
-const formatInterview = (interview) => ({
+export const formatInterview = (interview) => ({
   id: interview._id,
   user: interview.user,
   jobRole: interview.jobRole,
@@ -15,13 +16,15 @@ const formatInterview = (interview) => ({
   totalQuestions: interview.totalQuestions,
   timePerQuestion: interview.timePerQuestion,
   status: interview.status,
+  evaluationStatus: interview.evaluationStatus || 'idle',
+  evaluationError: interview.evaluationError || '',
   startedAt: interview.startedAt,
   completedAt: interview.completedAt,
   createdAt: interview.createdAt,
   updatedAt: interview.updatedAt,
 });
 
-const formatPublicQuestion = (question) => ({
+export const formatPublicQuestion = (question) => ({
   id: question._id,
   interview: question.interview,
   order: question.order,
@@ -29,7 +32,7 @@ const formatPublicQuestion = (question) => ({
   topic: question.topic,
 });
 
-const formatAnswer = (answer) => ({
+export const formatAnswer = (answer) => ({
   id: answer._id,
   interview: answer.interview,
   question: answer.question,
@@ -39,7 +42,7 @@ const formatAnswer = (answer) => ({
   submittedAt: answer.submittedAt,
 });
 
-const findOwnedInterview = async (interviewId, userId) => {
+export const findOwnedInterview = async (interviewId, userId) => {
   const interview = await Interview.findById(interviewId);
 
   if (!interview) {
@@ -310,6 +313,95 @@ export const finishInterviewSession = async (interviewId, userId) => {
       totalQuestions: questions.length,
       answeredCount,
       skippedCount,
+    },
+  };
+};
+
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export const getInterviewHistory = async (userId, options = {}) => {
+  const {
+    page = 1,
+    limit = 10,
+    category,
+    difficulty,
+    role,
+    sortBy = 'date',
+    sortOrder = 'desc',
+  } = options;
+
+  const matchStage = { user: new mongoose.Types.ObjectId(userId) };
+  if (category && INTERVIEW_CATEGORIES.includes(category)) {
+    matchStage.category = category;
+  }
+  if (difficulty && INTERVIEW_DIFFICULTIES.includes(difficulty)) {
+    matchStage.difficulty = difficulty;
+  }
+  if (role && typeof role === 'string' && role.trim()) {
+    matchStage.jobRole = { $regex: escapeRegex(role.trim()), $options: 'i' };
+  }
+
+  const sortDir = sortOrder === 'asc' ? 1 : -1;
+  const sortStage =
+    sortBy === 'score'
+      ? { _hasScore: -1, overallScore: sortDir, createdAt: -1 }
+      : { createdAt: sortDir, _id: sortDir };
+
+  const skip = (page - 1) * limit;
+
+  const [results, totalDocs] = await Promise.all([
+    Interview.aggregate([
+      { $match: matchStage },
+      {
+        $lookup: {
+          from: 'evaluationreports',
+          localField: '_id',
+          foreignField: 'interview',
+          as: 'report',
+        },
+      },
+      { $unwind: { path: '$report', preserveNullAndEmptyArrays: true } },
+      {
+        $addFields: {
+          overallScore: { $ifNull: ['$report.overallScore', null] },
+          _hasScore: {
+            $cond: [{ $ne: [{ $ifNull: ['$report.overallScore', null] }, null] }, 1, 0],
+          },
+        },
+      },
+      { $sort: sortStage },
+      { $skip: skip },
+      { $limit: limit },
+      {
+        $project: {
+          _id: 1,
+          jobRole: 1,
+          category: 1,
+          difficulty: 1,
+          status: 1,
+          totalQuestions: 1,
+          timePerQuestion: 1,
+          createdAt: 1,
+          updatedAt: 1,
+          completedAt: 1,
+          overallScore: 1,
+        },
+      },
+    ]),
+    Interview.countDocuments(matchStage),
+  ]);
+
+  const totalPages = Math.ceil(totalDocs / limit);
+
+  return {
+    interviews: results,
+    pagination: {
+      page,
+      limit,
+      total: totalDocs,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPrevPage: page > 1,
     },
   };
 };
