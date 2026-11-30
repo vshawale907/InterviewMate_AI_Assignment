@@ -27,4 +27,16 @@ export const interviewApi = {
     const { data } = await api.post(`/interviews/${interviewId}/finish`);
     return data;
   },
+  evaluateInterview: async (interviewId) => {
+    const response = await api.post(
+      `/interviews/${interviewId}/evaluate`,
+      {},
+      { timeout: 90000 }
+    );
+    return { ...response.data, httpStatus: response.status };
+  },
+  getInterviewReport: async (interviewId) => {
+    const { data } = await api.get(`/interviews/${interviewId}/report`);
+    return data;
+  },
 };

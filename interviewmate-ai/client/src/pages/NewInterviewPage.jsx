@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -94,33 +94,36 @@ const QUESTION_PRESETS = [3, 5, 10, 15, 20];
 export const NewInterviewPage = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const preset = location.state?.preset || null;
 
   const [selectedPresetRole, setSelectedPresetRole] = useState('Full Stack Engineer');
   const [useCustomRole, setUseCustomRole] = useState(false);
   const [customRole, setCustomRole] = useState('');
-  const [category, setCategory] = useState('Technical');
-  const [difficulty, setDifficulty] = useState('Medium');
-  const [totalQuestions, setTotalQuestions] = useState(5);
-  const [timePerQuestion, setTimePerQuestion] = useState(120);
+  const [category, setCategory] = useState(preset?.category || 'Technical');
+  const [difficulty, setDifficulty] = useState(preset?.difficulty || 'Medium');
+  const [totalQuestions, setTotalQuestions] = useState(preset?.totalQuestions || 5);
+  const [timePerQuestion, setTimePerQuestion] = useState(preset?.timePerQuestion || 120);
 
   const [roleError, setRoleError] = useState('');
   const [generating, setGenerating] = useState(false);
   const [serverError, setServerError] = useState('');
 
   useEffect(() => {
-    if (user?.targetRole) {
+    const preferredRole = preset?.jobRole || user?.targetRole;
+    if (preferredRole) {
       const matched = PRESET_ROLES.find(
-        (role) => role.toLowerCase() === user.targetRole.trim().toLowerCase()
+        (role) => role.toLowerCase() === preferredRole.trim().toLowerCase()
       );
       if (matched) {
         setSelectedPresetRole(matched);
         setUseCustomRole(false);
       } else {
         setUseCustomRole(true);
-        setCustomRole(user.targetRole.trim());
+        setCustomRole(preferredRole.trim());
       }
     }
-  }, [user?.targetRole]);
+  }, [preset?.jobRole, user?.targetRole]);
 
   const activeJobRole = useCustomRole ? customRole.trim() : selectedPresetRole;
   const estimatedMinutes = Math.max(1, Math.round((totalQuestions * timePerQuestion) / 60));
