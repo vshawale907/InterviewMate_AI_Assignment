@@ -13,7 +13,10 @@ export const errorHandler = (err, _req, res, _next) => {
   if (err.code === 11000) {
     statusCode = 409;
     const duplicateField = Object.keys(err.keyValue || {})[0] || 'field';
-    message = `An account with that ${duplicateField} already exists`;
+    message =
+      duplicateField === 'email'
+        ? 'An account with that email already exists'
+        : `Duplicate value for ${duplicateField}`;
     data = null;
   } else if (err.name === 'ValidationError') {
     statusCode = 400;

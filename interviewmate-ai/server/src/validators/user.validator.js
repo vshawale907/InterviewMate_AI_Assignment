@@ -40,11 +40,17 @@ export const updateProfileValidator = [
 ];
 
 export const changePasswordValidator = [
-  body('currentPassword').notEmpty().withMessage('Current password is required'),
+  body('currentPassword')
+    .notEmpty()
+    .withMessage('Current password is required')
+    .isString()
+    .withMessage('Current password must be a string'),
 
   body('newPassword')
     .notEmpty()
     .withMessage('New password is required')
+    .isString()
+    .withMessage('New password must be a string')
     .isLength({ min: 8, max: 128 })
     .withMessage('New password must be between 8 and 128 characters')
     .matches(/^(?=.*[A-Za-z])(?=.*\d).+$/)

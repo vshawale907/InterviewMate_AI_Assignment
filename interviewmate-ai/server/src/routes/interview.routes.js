@@ -15,6 +15,7 @@ import { validate } from '../middleware/validate.middleware.js';
 import {
   createInterviewValidator,
   interviewIdValidator,
+  listInterviewsValidator,
   upsertAnswerValidator,
 } from '../validators/interview.validator.js';
 
@@ -22,7 +23,7 @@ const router = Router();
 
 router.use(protect);
 
-router.get('/', listInterviews);
+router.get('/', listInterviewsValidator, validate, listInterviews);
 router.post('/', createInterviewValidator, validate, createInterview);
 router.get('/:id', interviewIdValidator, validate, getInterviewById);
 router.post('/:id/start', interviewIdValidator, validate, startInterview);
