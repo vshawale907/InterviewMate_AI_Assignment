@@ -10,9 +10,9 @@ import {
   Clock,
   Code2,
   Database,
+  Layers,
   RefreshCw,
   SlidersHorizontal,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -72,19 +72,19 @@ const DIFFICULTIES = [
     id: 'Easy',
     label: 'Easy',
     hint: 'Foundations',
-    activeClass: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300',
+    activeClass: 'border-sage/50 bg-sage-soft text-sage-deep',
   },
   {
     id: 'Medium',
     label: 'Medium',
     hint: 'Applied depth',
-    activeClass: 'border-amber-500/50 bg-amber-500/15 text-amber-300',
+    activeClass: 'border-gold/70 bg-gold-soft text-gold-deep',
   },
   {
     id: 'Hard',
     label: 'Hard',
     hint: 'Senior rigor',
-    activeClass: 'border-rose-500/50 bg-rose-500/15 text-rose-300',
+    activeClass: 'border-terracotta/50 bg-terracotta-soft text-terracotta-hover',
   },
 ];
 
@@ -155,14 +155,14 @@ export const NewInterviewPage = () => {
       });
 
       const createdId = res?.data?.interview?.id;
-      toast.success(`Generated ${totalQuestions} ${category} questions!`);
+      toast.success(`Prepared ${totalQuestions} ${category} questions`);
       if (createdId) {
         navigate(`/interview/${createdId}`);
       }
     } catch (error) {
       const { message, fieldErrors } = parseApiError(
         error,
-        'Failed to generate interview questions. Please retry.'
+        'Could not prepare your interview questions. Please retry.'
       );
       setServerError(message);
       if (fieldErrors.jobRole) {
@@ -181,14 +181,14 @@ export const NewInterviewPage = () => {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <Badge variant="brand" dot>
-              AI Question Generator
+              Session Setup
             </Badge>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
-              Configure Mock Interview
+            <h2 className="mt-2 font-serif text-3xl tracking-tight text-ink">
+              Prepare your mock interview
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Choose your target role, focus category, difficulty, and question count. Gemini AI
-              will craft a unique question set for your session.
+            <p className="mt-1 text-sm text-ink-secondary">
+              Choose your target role, focus category, difficulty, and pacing. Morrow will craft a
+              fresh set of questions tailored to your session.
             </p>
           </div>
         </div>
@@ -197,13 +197,13 @@ export const NewInterviewPage = () => {
         {serverError ? (
           <div
             role="alert"
-            className="flex flex-col justify-between gap-3 rounded-2xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center"
+            className="flex flex-col justify-between gap-3 rounded-[14px] border border-status-error/35 bg-[#F9E3E0] p-4 text-sm text-[#9E4237] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
               <div>
-                <p className="font-medium text-rose-200">Could not generate interview questions</p>
-                <p className="mt-0.5 text-rose-300/90">{serverError}</p>
+                <p className="font-medium">Unable to prepare questions right now</p>
+                <p className="mt-0.5 opacity-90">{serverError}</p>
               </div>
             </div>
 
@@ -226,8 +226,8 @@ export const NewInterviewPage = () => {
             <Card>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <Briefcase className="h-4 w-4 text-brand-400" />
-                  <h3 className="text-base font-semibold text-white">1. Target Job Role</h3>
+                  <Briefcase className="h-4 w-4 text-terracotta" />
+                  <h3 className="text-base font-semibold text-ink">1. Target Job Role</h3>
                 </div>
                 <button
                   type="button"
@@ -235,13 +235,13 @@ export const NewInterviewPage = () => {
                     setUseCustomRole((prev) => !prev);
                     setRoleError('');
                   }}
-                  className="text-xs font-medium text-brand-400 hover:text-brand-300"
+                  className="text-xs font-medium text-terracotta hover:text-terracotta-hover"
                 >
                   {useCustomRole ? 'Choose preset role' : 'Enter custom role'}
                 </button>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {PRESET_ROLES.map((role) => {
                   const isActive = !useCustomRole && selectedPresetRole === role;
                   return (
@@ -251,11 +251,11 @@ export const NewInterviewPage = () => {
                       disabled={generating}
                       onClick={() => handleSelectPresetRole(role)}
                       className={cn(
-                        'rounded-xl border px-3.5 py-2 text-xs font-medium transition-all duration-150',
-                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+                        'rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150',
+                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
                         isActive
-                          ? 'border-brand-500/60 bg-brand-600/20 text-brand-200 shadow-sm'
-                          : 'border-slate-800 bg-surface-950/60 text-slate-300 hover:border-slate-700 hover:text-white'
+                          ? 'border-terracotta/50 bg-terracotta-soft text-ink shadow-sm'
+                          : 'border-sand bg-cream/65 text-ink-secondary hover:border-sand-strong hover:text-ink'
                       )}
                     >
                       {role}
@@ -279,15 +279,15 @@ export const NewInterviewPage = () => {
                   />
                 </div>
               ) : roleError ? (
-                <p className="mt-3 text-xs text-rose-400">{roleError}</p>
+                <p className="mt-3 text-xs text-status-error">{roleError}</p>
               ) : null}
             </Card>
 
             {/* 2. Category Cards */}
             <Card>
               <div className="mb-4 flex items-center gap-2.5">
-                <Sparkles className="h-4 w-4 text-brand-400" />
-                <h3 className="text-base font-semibold text-white">2. Interview Category</h3>
+                <Layers className="h-4 w-4 text-terracotta" />
+                <h3 className="text-base font-semibold text-ink">2. Interview Type & Topic</h3>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -299,28 +299,28 @@ export const NewInterviewPage = () => {
                       key={item.id}
                       type="button"
                       disabled={generating}
-                      whileTap={generating ? undefined : { scale: 0.98 }}
+                      whileTap={generating ? undefined : { scale: 0.99 }}
                       onClick={() => setCategory(item.id)}
                       className={cn(
-                        'flex flex-col items-start rounded-2xl border p-4 text-left transition-all duration-150',
-                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+                        'flex flex-col items-start rounded-[14px] border p-4 text-left transition-all duration-150',
+                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
                         isSelected
-                          ? 'border-brand-500/60 bg-brand-600/15 shadow-glow'
-                          : 'border-slate-800 bg-surface-950/50 hover:border-slate-700 hover:bg-surface-850/70'
+                          ? 'border-terracotta/60 bg-terracotta-soft/55 shadow-card'
+                          : 'border-sand bg-cream/55 hover:border-sand-strong hover:bg-oat/50'
                       )}
                     >
                       <div
                         className={cn(
-                          'mb-3 flex h-9 w-9 items-center justify-center rounded-xl border',
+                          'mb-3 flex h-9 w-9 items-center justify-center rounded-[10px] border',
                           isSelected
-                            ? 'border-brand-500/40 bg-brand-500/20 text-brand-300'
-                            : 'border-slate-800 bg-surface-900 text-slate-400'
+                            ? 'border-terracotta/30 bg-ivory text-terracotta'
+                            : 'border-sand bg-ivory text-ink-secondary'
                         )}
                       >
                         <Icon className="h-4 w-4" />
                       </div>
-                      <span className="text-sm font-semibold text-white">{item.title}</span>
-                      <span className="mt-1 text-xs leading-relaxed text-slate-400">
+                      <span className="text-sm font-semibold text-ink">{item.title}</span>
+                      <span className="mt-1 text-xs leading-relaxed text-ink-secondary">
                         {item.description}
                       </span>
                     </motion.button>
@@ -332,8 +332,8 @@ export const NewInterviewPage = () => {
             {/* 3. Difficulty & Question Count */}
             <Card>
               <div className="mb-5 flex items-center gap-2.5">
-                <SlidersHorizontal className="h-4 w-4 text-brand-400" />
-                <h3 className="text-base font-semibold text-white">
+                <SlidersHorizontal className="h-4 w-4 text-terracotta" />
+                <h3 className="text-base font-semibold text-ink">
                   3. Difficulty, Volume & Pacing
                 </h3>
               </div>
@@ -341,7 +341,7 @@ export const NewInterviewPage = () => {
               <div className="space-y-6">
                 {/* Difficulty Toggle */}
                 <div>
-                  <label className="mb-2.5 block text-sm font-medium text-slate-300">
+                  <label className="mb-2.5 block text-[13px] font-medium text-ink">
                     Difficulty Level
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -354,15 +354,15 @@ export const NewInterviewPage = () => {
                           disabled={generating}
                           onClick={() => setDifficulty(level.id)}
                           className={cn(
-                            'rounded-xl border px-3 py-2.5 text-center transition-all duration-150',
-                            'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+                            'rounded-[11px] border px-3 py-2.5 text-center transition-all duration-150',
+                            'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
                             isSelected
                               ? level.activeClass
-                              : 'border-slate-800 bg-surface-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                              : 'border-sand bg-cream/60 text-ink-secondary hover:border-sand-strong hover:text-ink'
                           )}
                         >
                           <div className="text-sm font-semibold">{level.label}</div>
-                          <div className="text-[11px] opacity-80">{level.hint}</div>
+                          <div className="text-[11px] opacity-85">{level.hint}</div>
                         </button>
                       );
                     })}
@@ -374,7 +374,7 @@ export const NewInterviewPage = () => {
                   <div className="mb-2 flex items-center justify-between">
                     <label
                       htmlFor="question-count-slider"
-                      className="text-sm font-medium text-slate-300"
+                      className="text-[13px] font-medium text-ink"
                     >
                       Number of Questions
                     </label>
@@ -390,7 +390,7 @@ export const NewInterviewPage = () => {
                     disabled={generating}
                     value={totalQuestions}
                     onChange={(e) => setTotalQuestions(Number(e.target.value))}
-                    className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-surface-800 accent-brand-500"
+                    className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-oat accent-terracotta"
                   />
 
                   <div className="mt-2.5 flex items-center justify-between">
@@ -402,24 +402,24 @@ export const NewInterviewPage = () => {
                           disabled={generating}
                           onClick={() => setTotalQuestions(count)}
                           className={cn(
-                            'rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors',
+                            'rounded-[8px] border px-2.5 py-1 text-xs font-medium transition-colors',
                             totalQuestions === count
-                              ? 'border-brand-500/50 bg-brand-600/20 text-brand-200'
-                              : 'border-slate-800 bg-surface-950 text-slate-400 hover:text-slate-200'
+                              ? 'border-terracotta/50 bg-terracotta-soft text-ink'
+                              : 'border-sand bg-cream text-ink-secondary hover:text-ink'
                           )}
                         >
                           {count}
                         </button>
                       ))}
                     </div>
-                    <span className="text-xs text-slate-500">Range: 3 – 20</span>
+                    <span className="text-xs text-ink-muted">Range: 3 – 20</span>
                   </div>
                 </div>
 
                 {/* Time Per Question */}
                 <div>
-                  <label className="mb-2.5 flex items-center gap-1.5 text-sm font-medium text-slate-300">
-                    <Clock className="h-3.5 w-3.5 text-slate-400" />
+                  <label className="mb-2.5 flex items-center gap-1.5 text-[13px] font-medium text-ink">
+                    <Clock className="h-3.5 w-3.5 text-ink-secondary" />
                     Time Per Question
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -430,10 +430,10 @@ export const NewInterviewPage = () => {
                         disabled={generating}
                         onClick={() => setTimePerQuestion(seconds)}
                         className={cn(
-                          'rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors',
+                          'rounded-[10px] border px-3 py-1.5 text-xs font-medium transition-colors',
                           timePerQuestion === seconds
-                            ? 'border-brand-500/50 bg-brand-600/20 text-brand-200'
-                            : 'border-slate-800 bg-surface-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                            ? 'border-terracotta/50 bg-terracotta-soft text-ink'
+                            : 'border-sand bg-cream/65 text-ink-secondary hover:border-sand-strong hover:text-ink'
                         )}
                       >
                         {seconds >= 60 ? `${seconds / 60} min` : `${seconds}s`}
@@ -447,27 +447,27 @@ export const NewInterviewPage = () => {
 
           {/* Right Summary Panel */}
           <div className="lg:col-span-1">
-            <Card className="sticky top-24 border-brand-500/25">
-              <h3 className="text-base font-semibold text-white">Session Summary</h3>
-              <p className="mt-1 text-xs text-slate-400">
-                Review your configuration before generating AI questions.
+            <Card className="sticky top-24 border-sand-strong">
+              <h3 className="font-serif text-2xl text-ink">Session Summary</h3>
+              <p className="mt-1 text-xs text-ink-secondary">
+                Review your interview plan before stepping in.
               </p>
 
-              <dl className="mt-5 space-y-3.5 border-y border-slate-800/80 py-4 text-sm">
+              <dl className="mt-5 space-y-3.5 border-y border-sand py-4 text-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Role</dt>
-                  <dd className="max-w-[180px] truncate font-medium text-white">
+                  <dt className="text-ink-secondary">Role</dt>
+                  <dd className="max-w-[180px] truncate font-medium text-ink">
                     {activeJobRole || 'Not selected'}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Category</dt>
+                  <dt className="text-ink-secondary">Category</dt>
                   <dd>
                     <Badge variant="brand">{category}</Badge>
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Difficulty</dt>
+                  <dt className="text-ink-secondary">Difficulty</dt>
                   <dd>
                     <Badge
                       variant={
@@ -483,26 +483,26 @@ export const NewInterviewPage = () => {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Questions</dt>
-                  <dd className="font-medium text-white">{totalQuestions}</dd>
+                  <dt className="text-ink-secondary">Questions</dt>
+                  <dd className="font-medium text-ink">{totalQuestions}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Time / Question</dt>
-                  <dd className="font-medium text-white">{timePerQuestion}s</dd>
+                  <dt className="text-ink-secondary">Time / Question</dt>
+                  <dd className="font-medium text-ink">{timePerQuestion}s</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-slate-400">Est. Duration</dt>
-                  <dd className="font-medium text-brand-300">~{estimatedMinutes} min</dd>
+                  <dt className="text-ink-secondary">Est. Duration</dt>
+                  <dd className="font-medium text-terracotta">~{estimatedMinutes} min</dd>
                 </div>
               </dl>
 
               {generating ? (
-                <div className="mt-5 rounded-xl border border-brand-500/30 bg-brand-500/10 p-4 text-center">
+                <div className="mt-5 rounded-[12px] border border-terracotta/25 bg-terracotta-soft/50 p-4 text-center">
                   <Spinner size="md" />
-                  <p className="mt-2.5 text-sm font-medium text-brand-200">
-                    Generating {totalQuestions} {category} questions...
+                  <p className="mt-2.5 text-sm font-medium text-ink">
+                    Preparing {totalQuestions} {category} questions...
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-ink-secondary">
                     Tailoring prompts for {activeJobRole} ({difficulty})
                   </p>
                 </div>
@@ -516,7 +516,7 @@ export const NewInterviewPage = () => {
                 rightIcon={<ArrowRight className="h-4 w-4" />}
                 className="mt-5"
               >
-                {generating ? 'Generating Questions...' : 'Start Interview'}
+                {generating ? 'Preparing Interview...' : 'Start Interview'}
               </Button>
             </Card>
           </div>

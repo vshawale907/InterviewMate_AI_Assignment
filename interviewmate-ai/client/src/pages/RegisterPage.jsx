@@ -106,23 +106,24 @@ export const RegisterPage = () => {
 
   return (
     <PageTransition>
-      <div className="flex min-h-screen flex-col items-center justify-center bg-surface-950 px-4 py-12">
-        <div className="mb-8">
-          <BrandLogo to="/" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-cream px-4 py-12">
+        <div className="mb-8 text-center">
+          <BrandLogo to="/" size="lg" />
+          <p className="mt-2 text-xs text-ink-secondary">Prepare today. Show up tomorrow.</p>
         </div>
 
         <Card className="w-full max-w-lg p-6 sm:p-8">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold tracking-tight text-white">Create your account</h1>
-            <p className="mt-1.5 text-sm text-slate-400">
-              Personalize your mock interview experience in under a minute.
+            <h1 className="font-serif text-3xl tracking-tight text-ink">Create your account</h1>
+            <p className="mt-1.5 text-sm text-ink-secondary">
+              Set your career context so your mock sessions feel tailored from day one.
             </p>
           </div>
 
           {serverError ? (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300"
+              className="mb-5 flex items-start gap-2.5 rounded-[11px] border border-status-error/30 bg-[#F9E3E0] p-3 text-sm text-[#9E4237]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{serverError}</span>
@@ -194,7 +195,7 @@ export const RegisterPage = () => {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="rounded-md p-1 text-slate-400 hover:text-slate-200 focus:outline-none"
+                    className="rounded-[6px] p-1 text-ink-muted hover:text-ink focus:outline-none"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -222,11 +223,11 @@ export const RegisterPage = () => {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
+          <p className="mt-6 text-center text-sm text-ink-secondary">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-medium text-brand-400 transition-colors hover:text-brand-300"
+              className="font-medium text-terracotta transition-colors hover:text-terracotta-hover"
             >
               Sign in
             </Link>

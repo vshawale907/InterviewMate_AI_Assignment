@@ -7,8 +7,8 @@ export const PublicRoute = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-surface-950">
-        <Spinner size="lg" label="Loading InterviewMate AI..." />
+      <div className="flex min-h-screen items-center justify-center bg-cream">
+        <Spinner size="lg" label="Loading morrow..." />
       </div>
     );
   }

@@ -6,7 +6,7 @@ import { Button, EmptyState } from '../components/ui';
 export const NotFoundPage = () => {
   return (
     <PageTransition>
-      <div className="flex min-h-screen items-center justify-center bg-surface-950 px-4">
+      <div className="flex min-h-screen items-center justify-center bg-cream px-4">
         <div className="w-full max-w-md">
           <EmptyState
             icon={<Compass className="h-6 w-6" />}

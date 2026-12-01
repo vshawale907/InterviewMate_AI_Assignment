@@ -119,7 +119,7 @@ export const ProfilePage = () => {
         avatar: profileForm.avatar.trim(),
       });
       updateUser(res.data.user);
-      toast.success('Profile updated successfully');
+      toast.success('Profile updated');
     } catch (error) {
       const { message, fieldErrors } = parseApiError(error, 'Failed to update profile');
       setProfileServerError(message);
@@ -181,7 +181,7 @@ export const ProfilePage = () => {
         newPassword: pwForm.newPassword,
       });
       setPwForm({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
-      toast.success('Password changed successfully');
+      toast.success('Password updated');
     } catch (error) {
       const { message, fieldErrors } = parseApiError(error, 'Failed to change password');
       setPwServerError(message);
@@ -194,7 +194,7 @@ export const ProfilePage = () => {
     }
   };
 
-  const initials = (user?.name || 'U')
+  const initials = (user?.name || 'M')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
@@ -212,18 +212,18 @@ export const ProfilePage = () => {
                 <img
                   src={user.avatar}
                   alt={user.name}
-                  className="h-16 w-16 rounded-2xl border border-slate-700 object-cover"
+                  className="h-16 w-16 rounded-[14px] border border-sand object-cover"
                 />
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-500/30 bg-brand-600/20 text-xl font-bold text-brand-200">
+                <div className="flex h-16 w-16 items-center justify-center rounded-[14px] border border-terracotta/25 bg-terracotta-soft font-serif text-2xl text-terracotta-hover">
                   {initials}
                 </div>
               )}
 
               <div>
-                <h2 className="text-xl font-bold text-white">{user?.name}</h2>
-                <p className="mt-0.5 flex items-center gap-1.5 text-sm text-slate-400">
-                  <Mail className="h-3.5 w-3.5" />
+                <h2 className="font-serif text-2xl text-ink">{user?.name}</h2>
+                <p className="mt-0.5 flex items-center gap-1.5 text-sm text-ink-secondary">
+                  <Mail className="h-3.5 w-3.5 text-ink-muted" />
                   {user?.email}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -236,7 +236,7 @@ export const ProfilePage = () => {
             </div>
 
             {user?.createdAt ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 Member since {new Date(user.createdAt).toLocaleDateString()}
               </p>
             ) : null}
@@ -249,7 +249,7 @@ export const ProfilePage = () => {
             <CardHeader>
               <CardTitle>Profile Details</CardTitle>
               <CardDescription>
-                Update your career profile used to customize mock interviews.
+                Keep your career background updated so mock interviews fit your goals.
               </CardDescription>
             </CardHeader>
 
@@ -257,7 +257,7 @@ export const ProfilePage = () => {
               {profileServerError ? (
                 <div
                   role="alert"
-                  className="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300"
+                  className="mb-4 flex items-start gap-2.5 rounded-[11px] border border-status-error/30 bg-[#F9E3E0] p-3 text-sm text-[#9E4237]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{profileServerError}</span>
@@ -346,7 +346,7 @@ export const ProfilePage = () => {
             <CardHeader>
               <CardTitle>Security</CardTitle>
               <CardDescription>
-                Update your password regularly to keep your account secure.
+                Update your numeric password to keep your account protected.
               </CardDescription>
             </CardHeader>
 
@@ -354,7 +354,7 @@ export const ProfilePage = () => {
               {pwServerError ? (
                 <div
                   role="alert"
-                  className="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300"
+                  className="mb-4 flex items-start gap-2.5 rounded-[11px] border border-status-error/30 bg-[#F9E3E0] p-3 text-sm text-[#9E4237]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{pwServerError}</span>

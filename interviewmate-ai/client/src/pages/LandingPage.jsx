@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BarChart3,
-  Bot,
   CheckCircle2,
+  Clock,
+  MessageSquareText,
   ShieldCheck,
-  Sparkles,
   Target,
 } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
@@ -16,40 +16,40 @@ import { useAuth } from '../hooks/useAuth';
 
 const CAPABILITIES = [
   {
-    icon: Bot,
-    title: 'Adaptive AI Interviewer',
+    icon: MessageSquareText,
+    title: 'Thoughtful Mock Interviews',
     description:
-      'Practice realistic technical and behavioral interviews tailored to your target role and experience level.',
+      'Practice realistic technical and behavioral questions tailored to your target role, category, and experience level.',
   },
   {
     icon: Target,
-    title: 'Structured Scoring Rubrics',
+    title: 'Clear Coaching Rubrics',
     description:
-      'Receive actionable feedback across clarity, technical depth, problem solving, and communication.',
+      'Receive structured, encouraging feedback across technical accuracy, relevance, conceptual clarity, and communication.',
   },
   {
     icon: BarChart3,
-    title: 'Progress & Readiness Insights',
+    title: 'Steady Progress Tracking',
     description:
-      'Track score progression across sessions and pinpoint skill gaps before your real interview.',
+      'Follow score trends over time, spot topics that need attention, and turn weak areas into calm strengths.',
   },
 ];
 
 const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Set Your Target Role',
-    detail: 'Configure your desired position, seniority level, and career focus in your profile.',
+    title: 'Choose your focus',
+    detail: 'Set your target role, category, difficulty, and pacing so every session mirrors the interview ahead.',
   },
   {
     step: '02',
-    title: 'Run Mock Sessions',
-    detail: 'Answer tailored questions generated dynamically by Gemini AI under realistic interview flow.',
+    title: 'Practice without distraction',
+    detail: 'Work through one question at a time in a quiet, timed coaching studio using text or optional voice notes.',
   },
   {
     step: '03',
-    title: 'Review & Improve',
-    detail: 'Inspect granular scoring breakdowns, ideal answer tips, and trend analytics over time.',
+    title: 'Review and refine',
+    detail: 'Read constructive feedback, compare with ideal answer guides, and track your readiness session by session.',
   },
 ];
 
@@ -58,23 +58,17 @@ export const LandingPage = () => {
 
   return (
     <PageTransition>
-      <div className="relative min-h-screen overflow-hidden bg-surface-950 text-slate-100">
-        {/* Background ambient glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[760px] -translate-x-1/2 rounded-full bg-brand-600/15 blur-[130px]"
-        />
-
+      <div className="min-h-screen bg-cream text-ink">
         {/* Navbar */}
-        <header className="relative z-10 border-b border-slate-800/70 bg-surface-950/75 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 border-b border-sand bg-cream/90 backdrop-blur-md">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <BrandLogo to="/" />
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               {isAuthenticated ? (
                 <Link to="/dashboard">
                   <Button size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    Go to Dashboard
+                    Open Studio
                   </Button>
                 </Link>
               ) : (
@@ -86,7 +80,7 @@ export const LandingPage = () => {
                   </Link>
                   <Link to="/register">
                     <Button size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                      Get Started
+                      Start free
                     </Button>
                   </Link>
                 </>
@@ -96,86 +90,86 @@ export const LandingPage = () => {
         </header>
 
         {/* Hero Section */}
-        <section className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
+        <main className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
             className="mx-auto max-w-3xl text-center"
           >
             <Badge variant="brand" dot className="mb-6">
-              AI-Powered Mock Interview Platform
+              Prepare today. Show up tomorrow.
             </Badge>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Walk into every interview{' '}
-              <span className="bg-gradient-to-r from-brand-400 via-indigo-300 to-sky-400 bg-clip-text text-transparent">
-                calm, sharp, and prepared
-              </span>
+            <h1 className="font-serif text-[44px] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[64px]">
+              A calm studio to practice{' '}
+              <span className="italic text-terracotta">real interviews.</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-              InterviewMate AI simulates real technical and behavioral rounds with Google Gemini,
-              evaluates your answers against clear rubrics, and turns every practice session into
-              measurable growth.
+            <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+              Morrow helps students, freshers, and working engineers rehearse role-specific
+              interviews, receive honest rubric feedback, and build steady confidence before the
+              real conversation.
             </p>
 
-            <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               {isAuthenticated ? (
-                <Link to="/dashboard">
-                  <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    Open Workspace
+                <Link to="/dashboard" className="w-full sm:w-auto">
+                  <Button size="lg" fullWidth rightIcon={<ArrowRight className="h-4 w-4" />}>
+                    Go to Workspace
                   </Button>
                 </Link>
               ) : (
                 <>
-                  <Link to="/register">
-                    <Button size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                      Start Practicing Free
+                  <Link to="/register" className="w-full sm:w-auto">
+                    <Button size="lg" fullWidth rightIcon={<ArrowRight className="h-4 w-4" />}>
+                      Start a mock interview
                     </Button>
                   </Link>
-                  <Link to="/login">
-                    <Button variant="outline" size="lg">
-                      Sign in to Account
+                  <Link to="/login" className="w-full sm:w-auto">
+                    <Button variant="secondary" size="lg" fullWidth>
+                      Sign in to your account
                     </Button>
                   </Link>
                 </>
               )}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs text-ink-secondary">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-sage" />
                 Role-tailored questions
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-brand-400" />
-                Private & secure sessions
+                <Clock className="h-4 w-4 text-terracotta" />
+                Timed distraction-free rounds
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-sky-400" />
-                Powered by Google Gemini
+                <ShieldCheck className="h-4 w-4 text-sage" />
+                Private coaching reports
               </span>
             </div>
           </motion.div>
 
-          {/* Capability Cards */}
-          <div className="mt-20 grid gap-6 md:grid-cols-3">
+          {/* Editorial Preview Strip */}
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
             {CAPABILITIES.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: 0.08 * idx }}
+                  transition={{ duration: 0.2, delay: 0.05 * idx }}
                 >
                   <Card hover className="h-full">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-brand-500/30 bg-brand-500/15 text-brand-400">
+                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-[10px] border border-sand bg-cream text-terracotta">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h2 className="text-base font-semibold text-white">{item.title}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    <h2 className="text-[18px] font-semibold tracking-tight text-ink">
+                      {item.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                       {item.description}
                     </p>
                   </Card>
@@ -185,36 +179,40 @@ export const LandingPage = () => {
           </div>
 
           {/* Workflow Section */}
-          <div className="mt-20 rounded-3xl border border-slate-800/80 bg-surface-900/60 p-8 sm:p-10">
+          <section className="mt-16 rounded-[20px] border border-sand bg-ivory p-7 shadow-card sm:p-10">
             <div className="max-w-xl">
-              <Badge variant="info">How It Works</Badge>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-white">
-                Structured preparation in three steps
+              <Badge variant="default">How Morrow Works</Badge>
+              <h2 className="mt-3 font-serif text-3xl tracking-tight text-ink sm:text-[34px]">
+                Thoughtful preparation in three calm steps
               </h2>
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
               {WORKFLOW_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="rounded-2xl border border-slate-800 bg-surface-950/60 p-5"
+                  className="rounded-[14px] border border-sand bg-cream/65 p-5"
                 >
-                  <span className="font-mono text-xs font-semibold text-brand-400">
+                  <span className="font-mono text-xs font-medium text-terracotta">
                     STEP {item.step}
                   </span>
-                  <h3 className="mt-2 text-base font-semibold text-slate-100">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{item.detail}</p>
+                  <h3 className="mt-2 text-[17px] font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{item.detail}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
+        </main>
 
         {/* Footer */}
-        <footer className="border-t border-slate-800/80 py-8">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-            <span>InterviewMate AI — Mock Interview & Readiness Platform</span>
-            <span>Built with React, Node.js, MongoDB & Google Gemini</span>
+        <footer className="border-t border-sand bg-ivory/60 py-8">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-ink-secondary sm:flex-row sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3">
+              <BrandLogo to="/" size="sm" />
+              <span className="text-ink-muted">—</span>
+              <span>Prepare today. Show up tomorrow.</span>
+            </div>
+            <span>Human-centered AI interview preparation</span>
           </div>
         </footer>
       </div>
