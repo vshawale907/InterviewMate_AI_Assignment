@@ -5,9 +5,10 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  ClipboardCheck,
+  Lightbulb,
   RefreshCw,
   RotateCcw,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -20,9 +21,9 @@ import { Badge, Button, Card, EmptyState, Skeleton, Spinner } from '../component
 import { parseApiError } from '../utils/errorParser';
 
 const EVALUATING_HINTS = [
-  'Reviewing technical correctness and depth...',
-  'Comparing responses against expected key points...',
-  'Synthesizing personalized feedback and ideal answers...',
+  'Reviewing your explanations for technical accuracy...',
+  'Checking clarity, structure, and conceptual depth...',
+  'Preparing tailored notes and stronger example answers...',
 ];
 
 export const InterviewReportPage = () => {
@@ -60,7 +61,7 @@ export const InterviewReportPage = () => {
 
       if (data.evaluationStatus === 'failed') {
         setEvaluating(false);
-        setError(data.evaluationError || 'AI evaluation failed. Please retry.');
+        setError(data.evaluationError || 'Session review hit a snag. Please retry.');
         stopPolling();
         return;
       }
@@ -92,11 +93,11 @@ export const InterviewReportPage = () => {
 
       setReportPayload(res.data);
       setEvaluating(false);
-      toast.success('Evaluation report ready!');
+      toast.success('Session report ready');
     } catch (err) {
       const { message } = parseApiError(
         err,
-        'AI evaluation failed. Please try again.'
+        'Could not complete the review right now. Please try again.'
       );
       setEvaluating(false);
       setError(message);
@@ -131,7 +132,7 @@ export const InterviewReportPage = () => {
       }
 
       if (data.evaluationStatus === 'failed') {
-        setError(data.evaluationError || 'Evaluation failed previously. Click Retry.');
+        setError(data.evaluationError || 'Review paused earlier. Click Retry to finish it.');
         return;
       }
 
@@ -195,11 +196,11 @@ export const InterviewReportPage = () => {
     return (
       <PageTransition>
         <Card className="mx-auto max-w-xl p-10 text-center">
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-500/40 bg-brand-500/15 text-brand-400">
-            <Sparkles className="h-7 w-7 animate-pulse" />
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[14px] border border-terracotta/25 bg-terracotta-soft text-terracotta">
+            <ClipboardCheck className="h-7 w-7" />
           </div>
-          <h2 className="text-2xl font-bold text-white">Evaluating your answers...</h2>
-          <p className="mt-2 text-sm text-slate-400">{EVALUATING_HINTS[hintIndex]}</p>
+          <h2 className="font-serif text-3xl text-ink">Evaluating your answers...</h2>
+          <p className="mt-2 text-sm text-ink-secondary">{EVALUATING_HINTS[hintIndex]}</p>
           <div className="mt-6 flex justify-center">
             <Spinner size="lg" />
           </div>
@@ -212,13 +213,13 @@ export const InterviewReportPage = () => {
     return (
       <PageTransition>
         <EmptyState
-          icon={<AlertCircle className="h-6 w-6 text-rose-400" />}
-          title="Could not generate evaluation report"
+          icon={<AlertCircle className="h-6 w-6 text-status-error" />}
+          title="Could not load session feedback"
           description={error || 'The interview has not been evaluated yet.'}
           action={
             <div className="flex flex-wrap justify-center gap-3">
               <Link to="/dashboard">
-                <Button variant="outline" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                <Button variant="secondary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
                   Back to Dashboard
                 </Button>
               </Link>
@@ -238,7 +239,7 @@ export const InterviewReportPage = () => {
     <PageTransition>
       <div className="space-y-6">
         {/* Header & Overall Score */}
-        <Card className="border-brand-500/25 p-6 sm:p-8">
+        <Card className="p-6 sm:p-8">
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex flex-col items-center gap-6 sm:flex-row">
               <ScoreRing score={report.overallScore} />
@@ -260,8 +261,11 @@ export const InterviewReportPage = () => {
                   <Badge variant="default">{interview.totalQuestions} Questions</Badge>
                 </div>
 
-                <h2 className="text-2xl font-bold text-white">{interview.jobRole}</h2>
-                <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
+                <p className="text-xs font-medium uppercase tracking-wider text-sage-deep">
+                  Session completed. Here&apos;s what to build on.
+                </p>
+                <h2 className="font-serif text-3xl text-ink">{interview.jobRole}</h2>
+                <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
                   {report.summary}
                 </p>
               </div>
@@ -272,15 +276,15 @@ export const InterviewReportPage = () => {
                 onClick={handleRetakeSimilar}
                 leftIcon={<RotateCcw className="h-4 w-4" />}
               >
-                Retake Similar Interview
+                Retake similar interview
               </Button>
               <Link to="/dashboard">
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   fullWidth
                   leftIcon={<ArrowLeft className="h-4 w-4" />}
                 >
-                  Back to Dashboard
+                  Back to dashboard
                 </Button>
               </Link>
             </div>
@@ -290,32 +294,34 @@ export const InterviewReportPage = () => {
         {/* Criteria Radar Chart */}
         <Card>
           <div className="mb-5 flex items-center gap-2.5">
-            <TrendingUp className="h-4 w-4 text-brand-400" />
-            <h3 className="text-base font-semibold text-white">Performance Breakdown</h3>
+            <TrendingUp className="h-4 w-4 text-terracotta" />
+            <h3 className="text-base font-semibold text-ink">Coaching Breakdown</h3>
           </div>
           <CriteriaRadarChart criteriaScores={report.criteriaScores} />
         </Card>
 
-        {/* Strengths & Weaknesses */}
+        {/* Strengths & Areas for Improvement */}
         <div className="grid gap-6 md:grid-cols-2">
-          <Card className="border-emerald-500/20">
-            <h3 className="text-base font-semibold text-emerald-300">Key Strengths</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+          <Card className="border-sage/30 bg-sage-soft/35">
+            <h3 className="text-base font-semibold text-sage-deep">What Went Well</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-ink">
               {report.strengths.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </Card>
 
-          <Card className="border-amber-500/20">
-            <h3 className="text-base font-semibold text-amber-300">Areas to Improve</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+          <Card className="border-terracotta/25 bg-terracotta-soft/35">
+            <h3 className="text-base font-semibold text-terracotta-hover">
+              Where to Focus Next
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-ink">
               {report.weaknesses.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -327,12 +333,12 @@ export const InterviewReportPage = () => {
         {report.recommendedTopics?.length > 0 ? (
           <Card>
             <div className="mb-3 flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-sky-400" />
-              <h3 className="text-base font-semibold text-white">Recommended Study Topics</h3>
+              <BookOpen className="h-4 w-4 text-terracotta" />
+              <h3 className="text-base font-semibold text-ink">Recommended Next Practice</h3>
             </div>
             <div className="flex flex-wrap gap-2">
               {report.recommendedTopics.map((topic, idx) => (
-                <Badge key={idx} variant="info">
+                <Badge key={idx} variant="warning">
                   {topic}
                 </Badge>
               ))}

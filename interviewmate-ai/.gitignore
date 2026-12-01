@@ -20,3 +20,7 @@ logs/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local auto-started MongoDB data
+.mongodb-data/
+*/.mongodb-data/

@@ -138,7 +138,7 @@ Open `http://localhost:5173` in your browser.
 | `JWT_EXPIRES_IN` | No | `7d` | JWT expiration window |
 | `CLIENT_URL` | No | `http://localhost:5173` | Allowed CORS origin(s), comma-separated |
 | `GEMINI_API_KEY` | **Yes*** | — | Google Gemini API key (*required for AI routes) |
-| `GEMINI_MODEL` | **Yes*** | — | Gemini model ID (e.g. `gemini-2.5-flash`) |
+| `GEMINI_MODEL` | **Yes*** | — | Gemini model ID (e.g. `gemini-3.8-flash`) |
 | `GEMINI_API_BASE_URL` | No | `https://generativelanguage.googleapis.com/v1beta` | Gemini API base URL |
 | `GEMINI_TIMEOUT_MS` | No | `30000` | HTTP timeout for Gemini requests in ms |
 
@@ -155,7 +155,7 @@ Open `http://localhost:5173` in your browser.
 ### Google Gemini API Key
 1. Sign in to [Google AI Studio](https://aistudio.google.com/).
 2. Click **Get API key** -> **Create API key**.
-3. Copy the generated key into `GEMINI_API_KEY` and set `GEMINI_MODEL=gemini-2.5-flash` in `server/.env`.
+3. Copy the generated key into `GEMINI_API_KEY` and set `GEMINI_MODEL=gemini-3.8-flash` in `server/.env`.
 
 ### MongoDB Atlas Connection URI
 1. Create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).

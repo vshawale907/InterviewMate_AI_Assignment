@@ -29,13 +29,13 @@ export class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-surface-950 px-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-surface-900 p-8 text-center shadow-card">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/15 text-rose-400">
-              <AlertTriangle className="h-6 w-6" />
+        <div className="flex min-h-screen items-center justify-center bg-cream px-4">
+          <div className="w-full max-w-md rounded-[18px] border border-sand bg-ivory p-8 text-center shadow-card">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[12px] border border-status-error/25 bg-[#F9E3E0] text-status-error">
+              <AlertTriangle className="h-5 w-5" />
             </div>
-            <h1 className="text-xl font-semibold text-slate-100">Something went wrong</h1>
-            <p className="mt-2 text-sm text-slate-400">{this.state.errorMessage}</p>
+            <h1 className="font-serif text-2xl text-ink">Something went wrong</h1>
+            <p className="mt-2 text-sm text-ink-secondary">{this.state.errorMessage}</p>
             <div className="mt-6 flex justify-center">
               <Button onClick={this.handleReload} leftIcon={<RefreshCw className="h-4 w-4" />}>
                 Reload Application

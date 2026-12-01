@@ -2,34 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --morrow-bg: #F5F0E7;
+  --morrow-card: #FFFCF7;
+  --morrow-secondary: #EDE6DB;
+  --morrow-text: #282722;
+  --morrow-text-secondary: #77736B;
+  --morrow-text-muted: #99948B;
+  --morrow-terracotta: #C66C48;
+  --morrow-terracotta-hover: #B65D3C;
+  --morrow-terracotta-soft: #F2DFD4;
+  --morrow-sage: #788269;
+  --morrow-sage-soft: #DCE2D6;
+  --morrow-gold: #E6C982;
+  --morrow-rose: #D9B9AA;
+  --morrow-border: #E5DED3;
+  --morrow-border-strong: #D4C9BA;
+  --morrow-success: #788269;
+  --morrow-warning: #C39443;
+  --morrow-error: #C85C50;
+}
+
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #070B14;
-    color: #F1F5F9;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--morrow-bg);
+    color: var(--morrow-text);
   }
 
-  /* Custom subtle dark scrollbars */
+  /* Custom subtle warm scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0D1322;
+    background: #EDE6DB;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #24304D;
+    background: #D4C9BA;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #B8AB99;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

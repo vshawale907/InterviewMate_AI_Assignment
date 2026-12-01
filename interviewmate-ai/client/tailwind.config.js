@@ -1,33 +1,56 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['DM Serif Display', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        surface: {
-          950: '#070B14',
-          900: '#0D1322',
-          850: '#121A2E',
-          800: '#18223A',
-          700: '#24304D',
+        cream: '#F5F0E7',
+        ivory: '#FFFCF7',
+        oat: '#EDE6DB',
+        ink: {
+          DEFAULT: '#282722',
+          secondary: '#77736B',
+          muted: '#99948B',
         },
-        brand: {
-          50: '#EEF2FF',
-          200: '#C7D2FE',
-          400: '#818CF8',
-          500: '#6366F1',
-          600: '#4F46E5',
-          700: '#4338CA',
+        terracotta: {
+          DEFAULT: '#C66C48',
+          hover: '#B65D3C',
+          soft: '#F2DFD4',
+        },
+        sage: {
+          DEFAULT: '#788269',
+          soft: '#DCE2D6',
+          deep: '#57604B',
+        },
+        gold: {
+          DEFAULT: '#E6C982',
+          soft: '#F7EED6',
+          deep: '#8B6B22',
+        },
+        rose: {
+          DEFAULT: '#D9B9AA',
+          soft: '#F4E8E2',
+          deep: '#8B5944',
+        },
+        sand: {
+          DEFAULT: '#E5DED3',
+          strong: '#D4C9BA',
+        },
+        status: {
+          success: '#788269',
+          warning: '#C39443',
+          error: '#C85C50',
         },
       },
       boxShadow: {
-        glow: '0 0 30px -8px rgba(99, 102, 241, 0.35)',
-        card: '0 10px 30px -12px rgba(2, 6, 23, 0.7)',
+        card: '0 4px 20px rgba(60, 44, 30, 0.045)',
+        lift: '0 8px 26px rgba(60, 44, 30, 0.08)',
+        modal: '0 20px 50px rgba(40, 39, 34, 0.14)',
       },
     },
   },
