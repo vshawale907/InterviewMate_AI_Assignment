@@ -8,7 +8,7 @@ export const ProtectedRoute = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-surface-950">
+      <div className="flex min-h-screen items-center justify-center bg-cream">
         <Spinner size="lg" label="Verifying session..." />
       </div>
     );

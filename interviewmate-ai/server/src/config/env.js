@@ -24,6 +24,10 @@ export const env = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   geminiModel: process.env.GEMINI_MODEL || '',
+  geminiFallbackModels: String(process.env.GEMINI_FALLBACK_MODELS || '')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean),
   geminiApiBaseUrl:
     process.env.GEMINI_API_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta',
   geminiTimeoutMs: Number(process.env.GEMINI_TIMEOUT_MS) || 30000,
