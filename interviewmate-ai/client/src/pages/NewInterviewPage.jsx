@@ -7,6 +7,7 @@ import {
   Binary,
   Boxes,
   Briefcase,
+  Check,
   Clock,
   Code2,
   Database,
@@ -72,19 +73,19 @@ const DIFFICULTIES = [
     id: 'Easy',
     label: 'Easy',
     hint: 'Foundations',
-    activeClass: 'border-sage/50 bg-sage-soft text-sage-deep',
+    activeClass: 'border-[#788269] bg-[#DCE2D6] text-[#57604B] shadow-card',
   },
   {
     id: 'Medium',
     label: 'Medium',
     hint: 'Applied depth',
-    activeClass: 'border-gold/70 bg-gold-soft text-gold-deep',
+    activeClass: 'border-[#C39443] bg-[#F7EED6] text-[#8B6B22] shadow-card',
   },
   {
     id: 'Hard',
     label: 'Hard',
     hint: 'Senior rigor',
-    activeClass: 'border-terracotta/50 bg-terracotta-soft text-terracotta-hover',
+    activeClass: 'border-[#C66C48] bg-[#F2DFD4] text-[#B65D3C] shadow-card',
   },
 ];
 
@@ -241,25 +242,29 @@ export const NewInterviewPage = () => {
                 </button>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {PRESET_ROLES.map((role) => {
                   const isActive = !useCustomRole && selectedPresetRole === role;
                   return (
-                    <button
+                    <motion.button
                       key={role}
                       type="button"
                       disabled={generating}
+                      whileHover={generating ? undefined : { y: -2 }}
+                      whileTap={generating ? undefined : { scale: 0.98 }}
+                      transition={{ duration: 0.15, ease: 'easeOut' }}
                       onClick={() => handleSelectPresetRole(role)}
                       className={cn(
-                        'rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150',
-                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
+                        'inline-flex items-center gap-1.5 rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150',
+                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C66C48]',
                         isActive
-                          ? 'border-terracotta/50 bg-terracotta-soft text-ink shadow-sm'
-                          : 'border-sand bg-cream/65 text-ink-secondary hover:border-sand-strong hover:text-ink'
+                          ? 'border-[#C66C48] bg-[#F2DFD4] text-[#282722] shadow-card'
+                          : 'border-[#E5DED3] bg-[#F5F0E7]/75 text-[#77736B] hover:border-[#D4C9BA] hover:bg-[#FFFCF7] hover:text-[#282722] hover:shadow-card'
                       )}
                     >
-                      {role}
-                    </button>
+                      {isActive ? <Check className="h-3.5 w-3.5 shrink-0 text-[#C66C48]" /> : null}
+                      <span>{role}</span>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -299,28 +304,38 @@ export const NewInterviewPage = () => {
                       key={item.id}
                       type="button"
                       disabled={generating}
-                      whileTap={generating ? undefined : { scale: 0.99 }}
+                      whileHover={generating ? undefined : { y: -3 }}
+                      whileTap={generating ? undefined : { scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: 'easeOut' }}
                       onClick={() => setCategory(item.id)}
                       className={cn(
-                        'flex flex-col items-start rounded-[14px] border p-4 text-left transition-all duration-150',
-                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
+                        'relative flex flex-col items-start rounded-[14px] border p-4 text-left transition-all duration-150',
+                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C66C48]',
                         isSelected
-                          ? 'border-terracotta/60 bg-terracotta-soft/55 shadow-card'
-                          : 'border-sand bg-cream/55 hover:border-sand-strong hover:bg-oat/50'
+                          ? 'border-[#C66C48] bg-[#F2DFD4]/55 shadow-lift'
+                          : 'border-[#E5DED3] bg-[#F5F0E7]/65 hover:border-[#D4C9BA] hover:bg-[#FFFCF7] hover:shadow-card'
                       )}
                     >
-                      <div
-                        className={cn(
-                          'mb-3 flex h-9 w-9 items-center justify-center rounded-[10px] border',
-                          isSelected
-                            ? 'border-terracotta/30 bg-ivory text-terracotta'
-                            : 'border-sand bg-ivory text-ink-secondary'
-                        )}
-                      >
-                        <Icon className="h-4 w-4" />
+                      <div className="mb-3 flex w-full items-center justify-between">
+                        <div
+                          className={cn(
+                            'flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors',
+                            isSelected
+                              ? 'border-[#C66C48] bg-[#C66C48] text-white'
+                              : 'border-[#E5DED3] bg-[#FFFCF7] text-[#77736B]'
+                          )}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </div>
+
+                        {isSelected ? (
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#C66C48] text-white">
+                            <Check className="h-3 w-3" />
+                          </span>
+                        ) : null}
                       </div>
-                      <span className="text-sm font-semibold text-ink">{item.title}</span>
-                      <span className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                      <span className="text-sm font-semibold text-[#282722]">{item.title}</span>
+                      <span className="mt-1 text-xs leading-relaxed text-[#77736B]">
                         {item.description}
                       </span>
                     </motion.button>
@@ -348,22 +363,25 @@ export const NewInterviewPage = () => {
                     {DIFFICULTIES.map((level) => {
                       const isSelected = difficulty === level.id;
                       return (
-                        <button
+                        <motion.button
                           key={level.id}
                           type="button"
                           disabled={generating}
+                          whileHover={generating ? undefined : { y: -2 }}
+                          whileTap={generating ? undefined : { scale: 0.98 }}
+                          transition={{ duration: 0.15, ease: 'easeOut' }}
                           onClick={() => setDifficulty(level.id)}
                           className={cn(
                             'rounded-[11px] border px-3 py-2.5 text-center transition-all duration-150',
-                            'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
+                            'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C66C48]',
                             isSelected
                               ? level.activeClass
-                              : 'border-sand bg-cream/60 text-ink-secondary hover:border-sand-strong hover:text-ink'
+                              : 'border-[#E5DED3] bg-[#F5F0E7]/70 text-[#77736B] hover:border-[#D4C9BA] hover:bg-[#FFFCF7] hover:text-[#282722]'
                           )}
                         >
                           <div className="text-sm font-semibold">{level.label}</div>
                           <div className="text-[11px] opacity-85">{level.hint}</div>
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
@@ -402,10 +420,10 @@ export const NewInterviewPage = () => {
                           disabled={generating}
                           onClick={() => setTotalQuestions(count)}
                           className={cn(
-                            'rounded-[8px] border px-2.5 py-1 text-xs font-medium transition-colors',
+                            'rounded-[8px] border px-2.5 py-1 text-xs font-medium transition-all duration-150 hover:-translate-y-px',
                             totalQuestions === count
-                              ? 'border-terracotta/50 bg-terracotta-soft text-ink'
-                              : 'border-sand bg-cream text-ink-secondary hover:text-ink'
+                              ? 'border-[#C66C48] bg-[#F2DFD4] text-[#282722] shadow-sm'
+                              : 'border-[#E5DED3] bg-[#F5F0E7] text-[#77736B] hover:border-[#D4C9BA] hover:text-[#282722]'
                           )}
                         >
                           {count}
@@ -430,10 +448,10 @@ export const NewInterviewPage = () => {
                         disabled={generating}
                         onClick={() => setTimePerQuestion(seconds)}
                         className={cn(
-                          'rounded-[10px] border px-3 py-1.5 text-xs font-medium transition-colors',
+                          'rounded-[10px] border px-3 py-1.5 text-xs font-medium transition-all duration-150 hover:-translate-y-px',
                           timePerQuestion === seconds
-                            ? 'border-terracotta/50 bg-terracotta-soft text-ink'
-                            : 'border-sand bg-cream/65 text-ink-secondary hover:border-sand-strong hover:text-ink'
+                            ? 'border-[#C66C48] bg-[#F2DFD4] text-[#282722] shadow-sm'
+                            : 'border-[#E5DED3] bg-[#F5F0E7]/75 text-[#77736B] hover:border-[#D4C9BA] hover:bg-[#FFFCF7] hover:text-[#282722]'
                         )}
                       >
                         {seconds >= 60 ? `${seconds / 60} min` : `${seconds}s`}

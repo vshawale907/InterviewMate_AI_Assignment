@@ -80,13 +80,16 @@ const ChartTooltip = ({ active, payload, label, suffix = '' }) => {
   if (!active || !payload?.length) return null;
   const item = payload[0]?.payload;
   return (
-    <div className="rounded-[10px] border border-sand bg-ivory px-3 py-2 text-xs shadow-card">
-      <p className="font-semibold text-ink">{item?.jobRole || label}</p>
+    <div
+      className="rounded-[10px] border border-[#E5DED3] bg-[#FFFCF7] px-3 py-2 text-xs shadow-card"
+      style={{ backgroundColor: '#FFFCF7' }}
+    >
+      <p className="font-semibold text-[#282722]">{item?.jobRole || label}</p>
       {item?.category && item?.jobRole ? (
-        <p className="text-ink-secondary">{item.category}</p>
+        <p className="text-[#77736B]">{item.category}</p>
       ) : null}
       {payload.map((entry) => (
-        <p key={entry.name} className="mt-1 font-medium text-terracotta">
+        <p key={entry.name} className="mt-1 font-medium text-[#C66C48]">
           {entry.name}: {entry.value}
           {suffix}
         </p>
@@ -200,11 +203,13 @@ export const DashboardPage = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Link to="/analytics">
-                <Button variant="secondary" leftIcon={<BarChart3 className="h-4 w-4" />}>
-                  View Analytics
-                </Button>
-              </Link>
+              <Button
+                to="/analytics"
+                variant="secondary"
+                leftIcon={<BarChart3 className="h-4 w-4" />}
+              >
+                View Analytics
+              </Button>
               <Button
                 onClick={() => navigate('/interview/new')}
                 leftIcon={<PlusCircle className="h-4 w-4" />}
@@ -397,8 +402,16 @@ export const DashboardPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="#E5DED3" vertical={false} />
                         <XAxis dataKey="category" tick={{ fill: '#77736B', fontSize: 11 }} />
                         <YAxis domain={[0, 100]} tick={{ fill: '#77736B', fontSize: 11 }} />
-                        <Tooltip content={<ChartTooltip suffix="/100" />} />
-                        <Bar dataKey="avgScore" name="Avg Score" radius={[6, 6, 0, 0]}>
+                        <Tooltip
+                          content={<ChartTooltip suffix="/100" />}
+                          cursor={{ fill: 'rgba(198, 108, 72, 0.08)' }}
+                        />
+                        <Bar
+                          dataKey="avgScore"
+                          name="Avg Score"
+                          radius={[6, 6, 0, 0]}
+                          background={{ fill: '#F5F0E7', radius: 6 }}
+                        >
                           {categoryData.map((entry, idx) => (
                             <Cell
                               key={entry.category}
@@ -483,11 +496,9 @@ export const DashboardPage = () => {
                               <Badge variant="default">{statusLabel(item.status)}</Badge>
                             )}
 
-                            <Link to={targetPath}>
-                              <Button size="sm" variant="secondary">
-                                {isFinished ? 'Review' : 'Resume'}
-                              </Button>
-                            </Link>
+                            <Button to={targetPath} size="sm" variant="secondary">
+                              {isFinished ? 'Review' : 'Resume'}
+                            </Button>
                           </div>
                         </div>
                       );
@@ -535,11 +546,9 @@ export const DashboardPage = () => {
                       ? `Practice ${recommendedFocus.category}`
                       : 'Configure session'}
                   </Button>
-                  <Link to="/analytics" className="block">
-                    <Button variant="ghost" fullWidth size="sm">
-                      Explore weak topics
-                    </Button>
-                  </Link>
+                  <Button to="/analytics" variant="ghost" fullWidth size="sm">
+                    Explore weak topics
+                  </Button>
                 </div>
               </Card>
             </div>

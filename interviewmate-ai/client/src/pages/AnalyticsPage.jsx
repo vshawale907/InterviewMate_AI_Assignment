@@ -69,17 +69,27 @@ const ChartEmptyState = ({ title, description }) => (
   <EmptyState title={title} description={description} className="py-8" />
 );
 
+const truncateLabel = (str = '', max = 22) => {
+  const s = String(str).trim();
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+};
+
 const WarmTooltip = ({ active, payload, label, suffix = '' }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload;
   return (
-    <div className="rounded-[10px] border border-sand bg-ivory px-3 py-2 text-xs shadow-card">
-      <p className="font-semibold text-ink">
+    <div
+      className="max-w-[260px] rounded-[10px] border border-[#E5DED3] bg-[#FFFCF7] px-3 py-2 text-xs shadow-card"
+      style={{ backgroundColor: '#FFFCF7' }}
+    >
+      <p className="font-semibold text-[#282722]">
         {row?.jobRole || row?.topic || row?.category || row?.name || label}
       </p>
-      {row?.category && row?.jobRole ? <p className="text-ink-secondary">{row.category}</p> : null}
+      {row?.category && row?.jobRole ? (
+        <p className="text-[#77736B]">{row.category}</p>
+      ) : null}
       {payload.map((entry) => (
-        <p key={entry.name} className="mt-1 font-medium text-terracotta">
+        <p key={entry.name} className="mt-1 font-medium text-[#C66C48]">
           {entry.name}: {entry.value}
           {suffix}
         </p>
@@ -250,23 +260,37 @@ export const AnalyticsPage = () => {
                 description="Topic scores appear once your answers are evaluated."
               />
             ) : (
-              <div className="h-64 w-full">
+              <div
+                className="w-full"
+                style={{ height: `${Math.max(240, topicSeries.length * 36)}px` }}
+              >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={topicSeries}
                     layout="vertical"
-                    margin={{ top: 4, right: 18, left: 10, bottom: 0 }}
+                    margin={{ top: 6, right: 20, left: 4, bottom: 4 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5DED3" horizontal={false} />
                     <XAxis type="number" domain={[0, 10]} tick={{ fill: '#77736B', fontSize: 11 }} />
                     <YAxis
                       type="category"
                       dataKey="topic"
-                      width={115}
+                      width={155}
+                      interval={0}
+                      tickFormatter={(val) => truncateLabel(val, 22)}
                       tick={{ fill: '#282722', fontSize: 11 }}
                     />
-                    <Tooltip content={<WarmTooltip suffix="/10" />} />
-                    <Bar dataKey="avgScore" name="Avg Score" radius={[0, 6, 6, 0]} barSize={18}>
+                    <Tooltip
+                      content={<WarmTooltip suffix="/10" />}
+                      cursor={{ fill: 'rgba(198, 108, 72, 0.08)' }}
+                    />
+                    <Bar
+                      dataKey="avgScore"
+                      name="Avg Score"
+                      radius={[0, 6, 6, 0]}
+                      barSize={16}
+                      background={{ fill: '#F5F0E7', radius: 6 }}
+                    >
                       {topicSeries.map((entry, idx) => (
                         <Cell key={entry.topic} fill={TOPIC_COLORS[idx % TOPIC_COLORS.length]} />
                       ))}

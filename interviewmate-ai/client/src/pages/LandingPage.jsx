@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -61,28 +60,22 @@ export const LandingPage = () => {
       <div className="min-h-screen bg-cream text-ink">
         {/* Navbar */}
         <header className="sticky top-0 z-20 border-b border-sand bg-cream/90 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-12">
             <BrandLogo to="/" />
 
             <div className="flex items-center gap-2.5 sm:gap-3">
               {isAuthenticated ? (
-                <Link to="/dashboard">
-                  <Button size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    Open Studio
-                  </Button>
-                </Link>
+                <Button to="/dashboard" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  Open Studio
+                </Button>
               ) : (
                 <>
-                  <Link to="/login">
-                    <Button variant="ghost" size="sm">
-                      Sign in
-                    </Button>
-                  </Link>
-                  <Link to="/register">
-                    <Button size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                      Start free
-                    </Button>
-                  </Link>
+                  <Button to="/login" variant="ghost" size="sm">
+                    Sign in
+                  </Button>
+                  <Button to="/register" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                    Start free
+                  </Button>
                 </>
               )}
             </div>
@@ -90,23 +83,23 @@ export const LandingPage = () => {
         </header>
 
         {/* Hero Section */}
-        <main className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:px-8">
+        <main className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-10 xl:px-12">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="mx-auto max-w-3xl text-center"
+            className="mx-auto max-w-4xl text-center"
           >
             <Badge variant="brand" dot className="mb-6">
               Prepare today. Show up tomorrow.
             </Badge>
 
-            <h1 className="font-serif text-[44px] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[56px] lg:text-[64px]">
+            <h1 className="font-serif text-[44px] leading-[1.08] tracking-[-0.02em] text-[#282722] sm:text-[56px] lg:text-[64px]">
               A calm studio to practice{' '}
-              <span className="italic text-terracotta">real interviews.</span>
+              <span className="italic text-[#C66C48]">real interviews.</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-[#77736B] sm:text-base">
               Morrow helps students, freshers, and working engineers rehearse role-specific
               interviews, receive honest rubric feedback, and build steady confidence before the
               real conversation.
@@ -114,38 +107,47 @@ export const LandingPage = () => {
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               {isAuthenticated ? (
-                <Link to="/dashboard" className="w-full sm:w-auto">
-                  <Button size="lg" fullWidth rightIcon={<ArrowRight className="h-4 w-4" />}>
-                    Go to Workspace
-                  </Button>
-                </Link>
+                <Button
+                  to="/dashboard"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  rightIcon={<ArrowRight className="h-4 w-4" />}
+                >
+                  Go to Workspace
+                </Button>
               ) : (
                 <>
-                  <Link to="/register" className="w-full sm:w-auto">
-                    <Button size="lg" fullWidth rightIcon={<ArrowRight className="h-4 w-4" />}>
-                      Start a mock interview
-                    </Button>
-                  </Link>
-                  <Link to="/login" className="w-full sm:w-auto">
-                    <Button variant="secondary" size="lg" fullWidth>
-                      Sign in to your account
-                    </Button>
-                  </Link>
+                  <Button
+                    to="/register"
+                    size="lg"
+                    className="w-full sm:w-auto"
+                    rightIcon={<ArrowRight className="h-4 w-4" />}
+                  >
+                    Start a mock interview
+                  </Button>
+                  <Button
+                    to="/login"
+                    variant="secondary"
+                    size="lg"
+                    className="w-full sm:w-auto"
+                  >
+                    Sign in to your account
+                  </Button>
                 </>
               )}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs text-ink-secondary">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs text-[#77736B]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-sage" />
+                <CheckCircle2 className="h-4 w-4 text-[#788269]" />
                 Role-tailored questions
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-terracotta" />
+                <Clock className="h-4 w-4 text-[#C66C48]" />
                 Timed distraction-free rounds
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-sage" />
+                <ShieldCheck className="h-4 w-4 text-[#788269]" />
                 Private coaching reports
               </span>
             </div>
@@ -206,7 +208,7 @@ export const LandingPage = () => {
 
         {/* Footer */}
         <footer className="border-t border-sand bg-ivory/60 py-8">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-ink-secondary sm:flex-row sm:px-6 lg:px-8">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-4 px-4 text-xs text-ink-secondary sm:flex-row sm:px-6 lg:px-10 xl:px-12">
             <div className="flex items-center gap-3">
               <BrandLogo to="/" size="sm" />
               <span className="text-ink-muted">—</span>

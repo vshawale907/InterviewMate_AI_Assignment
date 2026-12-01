@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowUpDown,
@@ -318,15 +318,14 @@ export const HistoryPage = () => {
                           {new Date(item.createdAt).toLocaleDateString()}
                         </td>
                         <td className="px-5 py-4 text-right">
-                          <Link to={targetPath}>
-                            <Button
-                              size="sm"
-                              variant="secondary"
-                              rightIcon={<ExternalLink className="h-3.5 w-3.5" />}
-                            >
-                              {isFinished ? 'Report' : 'Resume'}
-                            </Button>
-                          </Link>
+                          <Button
+                            to={targetPath}
+                            size="sm"
+                            variant="secondary"
+                            rightIcon={<ExternalLink className="h-3.5 w-3.5" />}
+                          >
+                            {isFinished ? 'Report' : 'Resume'}
+                          </Button>
                         </td>
                       </tr>
                     );
@@ -370,11 +369,9 @@ export const HistoryPage = () => {
                           {item.difficulty}
                         </Badge>
                       </div>
-                      <Link to={targetPath}>
-                        <Button size="sm" variant="secondary">
-                          {isFinished ? 'View Report' : 'Resume'}
-                        </Button>
-                      </Link>
+                      <Button to={targetPath} size="sm" variant="secondary">
+                        {isFinished ? 'View Report' : 'Resume'}
+                      </Button>
                     </div>
                   </div>
                 );

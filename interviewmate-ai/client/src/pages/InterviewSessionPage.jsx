@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -567,11 +567,9 @@ export const InterviewSessionPage = () => {
           description={loadError || 'No questions were found for this interview.'}
           action={
             <div className="flex gap-3">
-              <Link to="/dashboard">
-                <Button variant="secondary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
-                  Dashboard
-                </Button>
-              </Link>
+              <Button to="/dashboard" variant="secondary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                Dashboard
+              </Button>
               <Button onClick={initSession} leftIcon={<RefreshCw className="h-4 w-4" />}>
                 Retry
               </Button>
@@ -898,14 +896,14 @@ export const InterviewSessionPage = () => {
                       onClick={() => moveToQuestion(idx)}
                       className={cn(
                         'flex h-10 items-center justify-center rounded-[10px] border font-mono text-xs font-semibold transition-all',
-                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
+                        'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C66C48]',
                         isCurrent
-                          ? 'border-terracotta bg-terracotta-soft text-ink ring-2 ring-terracotta/25'
+                          ? 'border-[#C66C48] bg-[#F2DFD4] text-[#282722] shadow-sm'
                           : isAnswered
-                            ? 'border-sage/40 bg-sage-soft text-sage-deep hover:bg-sage-soft/80'
+                            ? 'border-[#788269]/40 bg-[#DCE2D6] text-[#57604B] hover:bg-[#DCE2D6]/80'
                             : isSkipped
-                              ? 'border-gold/60 bg-gold-soft text-gold-deep'
-                              : 'border-sand bg-cream/65 text-ink-secondary hover:border-sand-strong hover:text-ink'
+                              ? 'border-[#E6C982]/80 bg-[#F7EED6] text-[#8B6B22]'
+                              : 'border-[#E5DED3] bg-[#F5F0E7]/75 text-[#77736B] hover:border-[#D4C9BA] hover:text-[#282722]'
                       )}
                     >
                       {idx + 1}
@@ -969,18 +967,18 @@ export const InterviewSessionPage = () => {
           </>
         }
       >
-        <div className="grid grid-cols-3 gap-3 rounded-[12px] border border-sand bg-cream/70 p-4 text-center">
+        <div className="grid grid-cols-3 gap-3 rounded-[12px] border border-[#E5DED3] bg-[#F5F0E7] p-4 text-center">
           <div>
-            <p className="font-serif text-2xl text-sage-deep">{stats.answered}</p>
-            <p className="text-xs text-ink-secondary">Answered</p>
+            <p className="font-serif text-2xl text-[#57604B]">{stats.answered}</p>
+            <p className="text-xs text-[#77736B]">Answered</p>
           </div>
           <div>
-            <p className="font-serif text-2xl text-gold-deep">{stats.skipped}</p>
-            <p className="text-xs text-ink-secondary">Skipped</p>
+            <p className="font-serif text-2xl text-[#8B6B22]">{stats.skipped}</p>
+            <p className="text-xs text-[#77736B]">Skipped</p>
           </div>
           <div>
-            <p className="font-serif text-2xl text-ink">{stats.unanswered}</p>
-            <p className="text-xs text-ink-secondary">Unanswered</p>
+            <p className="font-serif text-2xl text-[#282722]">{stats.unanswered}</p>
+            <p className="text-xs text-[#77736B]">Unanswered</p>
           </div>
         </div>
       </Modal>

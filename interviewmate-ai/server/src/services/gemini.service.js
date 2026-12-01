@@ -96,6 +96,7 @@ export const generateJsonFromGemini = async ({
   validator = null,
   maxRetries = 2,
   timeoutMs = env.geminiTimeoutMs,
+  totalBudgetMs = 90000,
   temperature = 0.7,
 }) => {
   if (!env.geminiApiKey || !env.geminiModel) {
@@ -133,6 +134,7 @@ export const generateJsonFromGemini = async ({
   }
 
   let lastError = null;
+  const deadline = Date.now() + totalBudgetMs;
 
   for (let modelIndex = 0; modelIndex < candidateModels.length; modelIndex += 1) {
     const modelName = candidateModels[modelIndex];
@@ -142,8 +144,17 @@ export const generateJsonFromGemini = async ({
     )}:generateContent`;
 
     for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      const remainingBudget = deadline - Date.now();
+      if (remainingBudget <= 500) {
+        throw (
+          lastError ||
+          new AppError('AI request exceeded total time budget. Please try again.', 504)
+        );
+      }
+
+      const attemptTimeout = Math.min(timeoutMs, remainingBudget);
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const timer = setTimeout(() => controller.abort(), attemptTimeout);
 
       try {
         const response = await fetch(endpoint, {
@@ -159,10 +170,14 @@ export const generateJsonFromGemini = async ({
         if (!response.ok) {
           const mapped = await mapHttpError(response);
           lastError = mapped.error;
+          // If a fallback model is configured and this model is unavailable/overloaded/rate-limited, fail over immediately
+          if (
+            hasMoreModels &&
+            (response.status === 503 || response.status === 429 || response.status === 404)
+          ) {
+            break;
+          }
           if (!mapped.retryable) {
-            if (hasMoreModels && (response.status === 404 || response.status === 429)) {
-              break;
-            }
             throw mapped.error;
           }
           if (attempt === maxRetries) {
@@ -221,10 +236,10 @@ export const generateJsonFromGemini = async ({
             'AI request timed out while waiting for Gemini. Please try again.',
             504
           );
+          if (hasMoreModels) {
+            break;
+          }
           if (attempt === maxRetries) {
-            if (hasMoreModels) {
-              break;
-            }
             throw lastError;
           }
           await sleep(300 * (attempt + 1));

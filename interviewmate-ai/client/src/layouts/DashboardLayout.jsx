@@ -92,8 +92,8 @@ export const DashboardLayout = () => {
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta',
               collapsed && 'justify-center px-2',
               isActive
-                ? 'border border-terracotta/25 bg-terracotta-soft text-ink'
-                : 'border border-transparent text-ink-secondary hover:bg-oat/80 hover:text-ink'
+                ? 'border border-[#C66C48]/30 bg-[#F2DFD4] text-[#282722]'
+                : 'border border-transparent text-[#77736B] hover:bg-[#EDE6DB]/80 hover:text-[#282722]'
             )
           }
         >
@@ -102,7 +102,7 @@ export const DashboardLayout = () => {
               <Icon
                 className={cn(
                   'h-4 w-4 shrink-0 transition-colors',
-                  isActive ? 'text-terracotta' : 'text-ink-muted group-hover:text-ink'
+                  isActive ? 'text-[#C66C48]' : 'text-[#99948B] group-hover:text-[#282722]'
                 )}
               />
               {!collapsed ? <span className="truncate">{label}</span> : null}
@@ -187,14 +187,16 @@ export const DashboardLayout = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
               onClick={() => setMobileDrawerOpen(false)}
-              className="fixed inset-0 bg-ink/30 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#282722]/45 backdrop-blur-xs"
+              style={{ backgroundColor: 'rgba(40, 39, 34, 0.45)', backdropFilter: 'blur(4px)' }}
             />
             <motion.aside
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative z-10 flex w-72 flex-col border-r border-sand bg-ivory"
+              className="relative z-10 flex w-72 flex-col border-r border-[#E5DED3] bg-[#FFFCF7]"
+              style={{ backgroundColor: '#FFFCF7' }}
             >
               <div className="flex h-16 items-center justify-between border-b border-sand px-5">
                 <BrandLogo to="/dashboard" />
@@ -282,7 +284,8 @@ export const DashboardLayout = () => {
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.14 }}
                   role="menu"
-                  className="absolute right-0 mt-2 w-56 rounded-[14px] border border-sand bg-ivory p-1.5 shadow-modal"
+                  className="absolute right-0 mt-2 w-56 rounded-[14px] border border-[#E5DED3] bg-[#FFFCF7] p-1.5 shadow-modal"
+                  style={{ backgroundColor: '#FFFCF7' }}
                 >
                   <div className="border-b border-sand px-3 py-2">
                     <p className="truncate text-sm font-medium text-ink">{user?.name}</p>
@@ -315,7 +318,7 @@ export const DashboardLayout = () => {
         </header>
 
         {/* Page Container */}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
           <Outlet />
         </main>
       </div>

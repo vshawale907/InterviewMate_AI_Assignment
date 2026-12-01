@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
@@ -218,11 +218,9 @@ export const InterviewReportPage = () => {
           description={error || 'The interview has not been evaluated yet.'}
           action={
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/dashboard">
-                <Button variant="secondary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
-                  Back to Dashboard
-                </Button>
-              </Link>
+              <Button to="/dashboard" variant="secondary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                Back to Dashboard
+              </Button>
               <Button onClick={runEvaluation} leftIcon={<RefreshCw className="h-4 w-4" />}>
                 Retry Evaluation
               </Button>
@@ -278,15 +276,14 @@ export const InterviewReportPage = () => {
               >
                 Retake similar interview
               </Button>
-              <Link to="/dashboard">
-                <Button
-                  variant="secondary"
-                  fullWidth
-                  leftIcon={<ArrowLeft className="h-4 w-4" />}
-                >
-                  Back to dashboard
-                </Button>
-              </Link>
+              <Button
+                to="/dashboard"
+                variant="secondary"
+                fullWidth
+                leftIcon={<ArrowLeft className="h-4 w-4" />}
+              >
+                Back to dashboard
+              </Button>
             </div>
           </div>
         </Card>
