@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
-  AlertTriangle,
   ArrowRight,
   BarChart3,
+  Compass,
   PieChart as PieChartIcon,
   PlusCircle,
   Radar as RadarIcon,
@@ -37,23 +37,28 @@ import { PageTransition } from '../components/common/PageTransition';
 import { Badge, Button, Card, EmptyState, Skeleton } from '../components/ui';
 import { parseApiError } from '../utils/errorParser';
 
-const TOPIC_COLORS = ['#6366F1', '#818CF8', '#38BDF8', '#34D399', '#FBBF24', '#F472B6'];
+const TOPIC_COLORS = ['#C66C48', '#788269', '#E6C982', '#D9B9AA', '#77736B', '#B65D3C'];
 
 const DONUT_ITEMS = [
-  { key: 'evaluated', name: 'Evaluated', color: '#34D399' },
-  { key: 'completed', name: 'Completed (Pending Eval)', color: '#38BDF8' },
-  { key: 'in_progress', name: 'In Progress', color: '#FBBF24' },
-  { key: 'created', name: 'Created (Not Started)', color: '#64748B' },
+  { key: 'evaluated', name: 'Evaluated', color: '#788269' },
+  { key: 'completed', name: 'Completed (Pending)', color: '#E6C982' },
+  { key: 'in_progress', name: 'In Progress', color: '#C66C48' },
+  { key: 'created', name: 'Not Started', color: '#D4C9BA' },
 ];
 
 const ChartErrorState = ({ title, message, onRetry }) => (
   <EmptyState
-    icon={<AlertCircle className="h-5 w-5 text-rose-400" />}
+    icon={<AlertCircle className="h-5 w-5 text-status-error" />}
     title={title}
     description={message}
     className="py-8"
     action={
-      <Button size="sm" variant="outline" onClick={onRetry} leftIcon={<RefreshCw className="h-3.5 w-3.5" />}>
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={onRetry}
+        leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
+      >
         Retry
       </Button>
     }
@@ -64,15 +69,17 @@ const ChartEmptyState = ({ title, description }) => (
   <EmptyState title={title} description={description} className="py-8" />
 );
 
-const DarkTooltip = ({ active, payload, label, suffix = '' }) => {
+const WarmTooltip = ({ active, payload, label, suffix = '' }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload;
   return (
-    <div className="rounded-xl border border-slate-700/80 bg-surface-900 px-3 py-2 text-xs shadow-xl">
-      <p className="font-semibold text-slate-100">{row?.jobRole || row?.topic || row?.category || row?.name || label}</p>
-      {row?.category && row?.jobRole ? <p className="text-slate-400">{row.category}</p> : null}
+    <div className="rounded-[10px] border border-sand bg-ivory px-3 py-2 text-xs shadow-card">
+      <p className="font-semibold text-ink">
+        {row?.jobRole || row?.topic || row?.category || row?.name || label}
+      </p>
+      {row?.category && row?.jobRole ? <p className="text-ink-secondary">{row.category}</p> : null}
       {payload.map((entry) => (
-        <p key={entry.name} className="mt-1 font-medium text-brand-300">
+        <p key={entry.name} className="mt-1 font-medium text-terracotta">
           {entry.name}: {entry.value}
           {suffix}
         </p>
@@ -149,15 +156,14 @@ export const AnalyticsPage = () => {
         {/* Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <Badge variant="brand" dot>
-              Deep Insights
+            <Badge variant="default" dot>
+              Long-Term Growth
             </Badge>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
+            <h2 className="mt-2 font-serif text-3xl tracking-tight text-ink">
               Performance Analytics
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Inspect long-term score progression, topic mastery, category coverage, and focus
-              areas.
+            <p className="mt-1 text-sm text-ink-secondary">
+              Review score progression, topic comfort, category balance, and focused next steps.
             </p>
           </div>
           <Button
@@ -172,12 +178,12 @@ export const AnalyticsPage = () => {
         <Card>
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-base font-semibold text-white">Score Improvement Over Time</h3>
-              <p className="text-xs text-slate-400">
-                Chronological interview scores across all evaluated sessions
+              <h3 className="text-base font-semibold text-ink">Score Improvement Over Time</h3>
+              <p className="text-xs text-ink-secondary">
+                Chronological scores across all evaluated interviews
               </p>
             </div>
-            <TrendingUp className="h-4 w-4 text-brand-400" />
+            <TrendingUp className="h-4 w-4 text-terracotta" />
           </div>
 
           {loading ? (
@@ -197,18 +203,18 @@ export const AnalyticsPage = () => {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={scoreSeries} margin={{ top: 10, right: 16, left: -14, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                  <XAxis dataKey="date" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                  <YAxis domain={[0, 100]} tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                  <Tooltip content={<DarkTooltip suffix="/100" />} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5DED3" />
+                  <XAxis dataKey="date" tick={{ fill: '#77736B', fontSize: 11 }} />
+                  <YAxis domain={[0, 100]} tick={{ fill: '#77736B', fontSize: 11 }} />
+                  <Tooltip content={<WarmTooltip suffix="/100" />} />
                   <Line
                     type="monotone"
                     dataKey="score"
                     name="Overall Score"
-                    stroke="#6366F1"
+                    stroke="#C66C48"
                     strokeWidth={2.5}
-                    dot={{ fill: '#818CF8', r: 4, strokeWidth: 0 }}
-                    activeDot={{ r: 6, fill: '#C7D2FE' }}
+                    dot={{ fill: '#C66C48', r: 4, strokeWidth: 0 }}
+                    activeDot={{ r: 6, fill: '#B65D3C' }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -222,12 +228,12 @@ export const AnalyticsPage = () => {
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-white">Topic-Wise Performance</h3>
-                <p className="text-xs text-slate-400">
+                <h3 className="text-base font-semibold text-ink">Topic-Wise Performance</h3>
+                <p className="text-xs text-ink-secondary">
                   Average question scores (0–10) grouped by topic
                 </p>
               </div>
-              <BarChart3 className="h-4 w-4 text-brand-400" />
+              <BarChart3 className="h-4 w-4 text-sage" />
             </div>
 
             {loading ? (
@@ -251,21 +257,18 @@ export const AnalyticsPage = () => {
                     layout="vertical"
                     margin={{ top: 4, right: 18, left: 10, bottom: 0 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" horizontal={false} />
-                    <XAxis type="number" domain={[0, 10]} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5DED3" horizontal={false} />
+                    <XAxis type="number" domain={[0, 10]} tick={{ fill: '#77736B', fontSize: 11 }} />
                     <YAxis
                       type="category"
                       dataKey="topic"
-                      width={110}
-                      tick={{ fill: '#CBD5E1', fontSize: 11 }}
+                      width={115}
+                      tick={{ fill: '#282722', fontSize: 11 }}
                     />
-                    <Tooltip content={<DarkTooltip suffix="/10" />} />
+                    <Tooltip content={<WarmTooltip suffix="/10" />} />
                     <Bar dataKey="avgScore" name="Avg Score" radius={[0, 6, 6, 0]} barSize={18}>
                       {topicSeries.map((entry, idx) => (
-                        <Cell
-                          key={entry.topic}
-                          fill={TOPIC_COLORS[idx % TOPIC_COLORS.length]}
-                        />
+                        <Cell key={entry.topic} fill={TOPIC_COLORS[idx % TOPIC_COLORS.length]} />
                       ))}
                     </Bar>
                   </BarChart>
@@ -278,12 +281,12 @@ export const AnalyticsPage = () => {
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-white">Category Radar</h3>
-                <p className="text-xs text-slate-400">
-                  Average score balance across interview categories
+                <h3 className="text-base font-semibold text-ink">Category Balance</h3>
+                <p className="text-xs text-ink-secondary">
+                  Average performance across interview categories
                 </p>
               </div>
-              <RadarIcon className="h-4 w-4 text-brand-400" />
+              <RadarIcon className="h-4 w-4 text-terracotta" />
             </div>
 
             {loading ? (
@@ -303,26 +306,26 @@ export const AnalyticsPage = () => {
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart cx="50%" cy="50%" outerRadius="72%" data={categoryRadar}>
-                    <PolarGrid stroke="#24304D" />
+                    <PolarGrid stroke="#E5DED3" />
                     <PolarAngleAxis
                       dataKey="category"
-                      tick={{ fill: '#CBD5E1', fontSize: 12, fontWeight: 500 }}
+                      tick={{ fill: '#282722', fontSize: 12, fontWeight: 500 }}
                     />
                     <PolarRadiusAxis
                       angle={30}
                       domain={[0, 100]}
-                      tick={{ fill: '#64748B', fontSize: 10 }}
+                      tick={{ fill: '#99948B', fontSize: 10 }}
                       axisLine={false}
                     />
                     <Radar
                       name="Avg Score"
                       dataKey="avgScore"
-                      stroke="#818CF8"
-                      fill="#6366F1"
-                      fillOpacity={0.35}
+                      stroke="#C66C48"
+                      fill="#C66C48"
+                      fillOpacity={0.28}
                       strokeWidth={2}
                     />
-                    <Tooltip content={<DarkTooltip suffix="/100" />} />
+                    <Tooltip content={<WarmTooltip suffix="/100" />} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
@@ -330,18 +333,18 @@ export const AnalyticsPage = () => {
           </Card>
         </div>
 
-        {/* 3. Completion Donut + Weak Areas */}
+        {/* 3. Completion Donut + Topics to Strengthen */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Completion Donut */}
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-white">Session Completion</h3>
-                <p className="text-xs text-slate-400">
+                <h3 className="text-base font-semibold text-ink">Session Completion</h3>
+                <p className="text-xs text-ink-secondary">
                   Started vs completed vs evaluated interviews
                 </p>
               </div>
-              <PieChartIcon className="h-4 w-4 text-brand-400" />
+              <PieChartIcon className="h-4 w-4 text-sage" />
             </div>
 
             {loading ? (
@@ -355,7 +358,7 @@ export const AnalyticsPage = () => {
             ) : donutData.length === 0 ? (
               <ChartEmptyState
                 title="No session activity yet"
-                description="Start an interview to track your completion rate."
+                description="Start an interview to track your completion habits."
               />
             ) : (
               <div className="grid items-center gap-4 sm:grid-cols-2">
@@ -376,9 +379,9 @@ export const AnalyticsPage = () => {
                           <Cell key={entry.name} fill={entry.color} stroke="none" />
                         ))}
                       </Pie>
-                      <Tooltip content={<DarkTooltip />} />
+                      <Tooltip content={<WarmTooltip />} />
                       <Legend
-                        wrapperStyle={{ fontSize: '11px', color: '#94A3B8' }}
+                        wrapperStyle={{ fontSize: '11px', color: '#77736B' }}
                         iconType="circle"
                       />
                     </PieChart>
@@ -386,21 +389,21 @@ export const AnalyticsPage = () => {
                 </div>
 
                 <div className="space-y-3">
-                  <div className="rounded-xl border border-slate-800/80 bg-surface-950/60 p-3.5">
-                    <p className="text-xs text-slate-400">Started</p>
-                    <p className="mt-0.5 text-xl font-bold text-white">
+                  <div className="rounded-[12px] border border-sand bg-cream/70 p-3.5">
+                    <p className="text-xs text-ink-secondary">Started</p>
+                    <p className="mt-0.5 font-serif text-2xl text-ink">
                       {completionCounts.started ?? 0}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-800/80 bg-surface-950/60 p-3.5">
-                    <p className="text-xs text-slate-400">Completed</p>
-                    <p className="mt-0.5 text-xl font-bold text-sky-400">
+                  <div className="rounded-[12px] border border-sand bg-cream/70 p-3.5">
+                    <p className="text-xs text-ink-secondary">Completed</p>
+                    <p className="mt-0.5 font-serif text-2xl text-terracotta">
                       {completionCounts.completedTotal ?? 0}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-800/80 bg-surface-950/60 p-3.5">
-                    <p className="text-xs text-slate-400">Evaluated</p>
-                    <p className="mt-0.5 text-xl font-bold text-emerald-400">
+                  <div className="rounded-[12px] border border-sand bg-cream/70 p-3.5">
+                    <p className="text-xs text-ink-secondary">Evaluated</p>
+                    <p className="mt-0.5 font-serif text-2xl text-sage-deep">
                       {completionCounts.evaluatedTotal ?? 0}
                     </p>
                   </div>
@@ -409,16 +412,16 @@ export const AnalyticsPage = () => {
             )}
           </Card>
 
-          {/* Weak Areas & Practice Suggestions */}
+          {/* Focus Topics & Recommended Practice */}
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-white">Weak Areas & Practice</h3>
-                <p className="text-xs text-slate-400">
-                  Lowest-scoring topics with one-click targeted practice
+                <h3 className="text-base font-semibold text-ink">Topics to Strengthen</h3>
+                <p className="text-xs text-ink-secondary">
+                  Let&apos;s turn lower-scoring concepts into confident answers
                 </p>
               </div>
-              <Target className="h-4 w-4 text-amber-400" />
+              <Target className="h-4 w-4 text-terracotta" />
             </div>
 
             {loading ? (
@@ -429,41 +432,41 @@ export const AnalyticsPage = () => {
               </div>
             ) : error ? (
               <ChartErrorState
-                title="Could not analyze weak areas"
+                title="Could not analyze focus topics"
                 message={error}
                 onRetry={fetchOverview}
               />
             ) : weakAreas.length === 0 ? (
               <ChartEmptyState
-                title="No weak areas identified yet"
-                description="Complete evaluated interviews to receive personalized practice suggestions."
+                title="No focus topics yet"
+                description="Complete evaluated interviews to receive tailored practice recommendations."
               />
             ) : (
               <div className="space-y-3">
                 {weakAreas.map((area) => (
                   <div
                     key={area.topic}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-800/80 bg-surface-950/60 p-3.5 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 rounded-[12px] border border-sand bg-cream/65 p-3.5 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
-                        <p className="truncate text-sm font-semibold text-slate-100">
-                          {area.topic}
-                        </p>
+                        <Compass className="h-4 w-4 shrink-0 text-terracotta" />
+                        <p className="truncate text-sm font-semibold text-ink">{area.topic}</p>
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
                         <Badge variant="brand">{area.category || 'Technical'}</Badge>
                         <span>
-                          Avg: <strong className="text-amber-300">{area.avgScore}/10</strong>
+                          Avg: <strong className="text-terracotta-hover">{area.avgScore}/10</strong>
                         </span>
-                        <span>• {area.count} question{area.count === 1 ? '' : 's'}</span>
+                        <span>
+                          • {area.count} question{area.count === 1 ? '' : 's'}
+                        </span>
                       </div>
                     </div>
 
                     <Button
                       size="sm"
-                      variant="outline"
+                      variant="secondary"
                       onClick={() => handlePracticeWeakArea(area)}
                       rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
                     >

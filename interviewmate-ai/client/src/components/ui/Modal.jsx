@@ -50,27 +50,28 @@ export const Modal = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
             onClick={closeOnBackdrop ? onClose : undefined}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-ink/35 backdrop-blur-[2px]"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full rounded-2xl border border-slate-800 bg-surface-900 p-6 shadow-2xl',
+              'relative z-10 w-full rounded-[18px] border border-sand bg-ivory p-6 shadow-modal',
               sizeClasses[size] || sizeClasses.md
             )}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 {title ? (
-                  <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+                  <h2 className="font-serif text-xl text-ink">{title}</h2>
                 ) : null}
                 {description ? (
-                  <p className="mt-1 text-sm text-slate-400">{description}</p>
+                  <p className="mt-1 text-sm text-ink-secondary">{description}</p>
                 ) : null}
               </div>
 
@@ -78,7 +79,7 @@ export const Modal = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-surface-800 hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                className="rounded-[8px] p-1.5 text-ink-muted transition-colors hover:bg-oat hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -87,7 +88,7 @@ export const Modal = ({
             <div className="mt-5">{children}</div>
 
             {footer ? (
-              <div className="mt-6 flex items-center justify-end gap-3 border-t border-slate-800 pt-4">
+              <div className="mt-6 flex items-center justify-end gap-3 border-t border-sand pt-4">
                 {footer}
               </div>
             ) : null}

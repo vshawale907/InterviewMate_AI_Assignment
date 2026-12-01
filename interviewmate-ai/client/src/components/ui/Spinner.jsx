@@ -13,12 +13,12 @@ export const Spinner = ({ size = 'md', className = '', label = '' }) => {
     <span className="inline-flex items-center gap-2.5" role="status" aria-live="polite">
       <span
         className={cn(
-          'inline-block animate-spin rounded-full border-brand-400/25 border-t-brand-400',
+          'inline-block animate-spin rounded-full border-terracotta/25 border-t-terracotta',
           sizeClasses[size] || sizeClasses.md,
           className
         )}
       />
-      {label ? <span className="text-sm text-slate-400">{label}</span> : null}
+      {label ? <span className="text-sm text-ink-secondary">{label}</span> : null}
       <span className="sr-only">{label || 'Loading'}</span>
     </span>
   );

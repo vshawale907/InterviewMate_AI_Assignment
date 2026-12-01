@@ -26,18 +26,15 @@ export const Input = forwardRef(
     return (
       <div className={cn('space-y-1.5', containerClassName)}>
         {label ? (
-          <label
-            htmlFor={inputId}
-            className="block text-sm font-medium text-slate-300"
-          >
+          <label htmlFor={inputId} className="block text-[13px] font-medium text-ink">
             {label}
-            {required ? <span className="ml-1 text-rose-400">*</span> : null}
+            {required ? <span className="ml-1 text-terracotta">*</span> : null}
           </label>
         ) : null}
 
         <div className="relative flex items-center">
           {leftIcon ? (
-            <span className="pointer-events-none absolute left-3.5 text-slate-400">
+            <span className="pointer-events-none absolute left-3.5 text-ink-muted">
               {leftIcon}
             </span>
           ) : null}
@@ -49,33 +46,33 @@ export const Input = forwardRef(
             aria-invalid={Boolean(error)}
             aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
             className={cn(
-              'w-full rounded-xl border bg-surface-900/90 text-sm text-slate-100 placeholder:text-slate-500',
+              'w-full rounded-[11px] border bg-ivory text-sm text-ink placeholder:text-ink-muted',
               'transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-0',
-              as === 'textarea' ? 'py-2.5 px-3.5 resize-y min-h-[90px]' : 'h-10 px-3.5',
+              as === 'textarea' ? 'min-h-[92px] resize-y px-3.5 py-2.5' : 'h-10 px-3.5',
               leftIcon && 'pl-10',
               rightElement && 'pr-10',
               error
-                ? 'border-rose-500/70 focus:border-rose-400 focus:ring-rose-500/25'
-                : 'border-slate-700/80 hover:border-slate-600 focus:border-brand-500 focus:ring-brand-500/25',
-              'disabled:opacity-50 disabled:cursor-not-allowed',
+                ? 'border-status-error/80 focus:border-status-error focus:ring-status-error/15'
+                : 'border-sand hover:border-sand-strong focus:border-terracotta focus:ring-terracotta/15',
+              'disabled:cursor-not-allowed disabled:bg-oat/60 disabled:opacity-70',
               className
             )}
             {...props}
           />
 
           {rightElement ? (
-            <span className="absolute right-2.5 flex items-center text-slate-400">
+            <span className="absolute right-2.5 flex items-center text-ink-secondary">
               {rightElement}
             </span>
           ) : null}
         </div>
 
         {error ? (
-          <p id={`${inputId}-error`} className="text-xs text-rose-400">
+          <p id={`${inputId}-error`} className="text-xs text-status-error">
             {error}
           </p>
         ) : hint ? (
-          <p id={`${inputId}-hint`} className="text-xs text-slate-500">
+          <p id={`${inputId}-hint`} className="text-xs text-ink-muted">
             {hint}
           </p>
         ) : null}
