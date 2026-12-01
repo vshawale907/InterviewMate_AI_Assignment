@@ -1,21 +1,21 @@
 import { cn } from '../../utils/cn';
 
 const variantClasses = {
-  default: 'bg-oat text-ink-secondary border-sand',
-  brand: 'bg-terracotta-soft text-terracotta-hover border-terracotta/25',
-  success: 'bg-sage-soft text-sage-deep border-sage/30',
-  warning: 'bg-gold-soft text-gold-deep border-gold/60',
-  danger: 'bg-[#F9E3E0] text-[#9E4237] border-status-error/30',
-  info: 'bg-rose-soft text-rose-deep border-rose/45',
+  default: 'bg-[#EDE6DB] text-[#77736B] border-[#E5DED3]',
+  brand: 'bg-[#F2DFD4] text-[#B65D3C] border-[#C66C48]/25',
+  success: 'bg-[#DCE2D6] text-[#57604B] border-[#788269]/30',
+  warning: 'bg-[#F7EED6] text-[#8B6B22] border-[#E6C982]/70',
+  danger: 'bg-[#F9E3E0] text-[#9E4237] border-[#C85C50]/30',
+  info: 'bg-[#F4E8E2] text-[#8B5944] border-[#D9B9AA]/60',
 };
 
 const dotClasses = {
-  default: 'bg-ink-muted',
-  brand: 'bg-terracotta',
-  success: 'bg-sage',
-  warning: 'bg-status-warning',
-  danger: 'bg-status-error',
-  info: 'bg-rose-deep',
+  default: 'bg-[#99948B]',
+  brand: 'bg-[#C66C48]',
+  success: 'bg-[#788269]',
+  warning: 'bg-[#C39443]',
+  danger: 'bg-[#C85C50]',
+  info: 'bg-[#8B5944]',
 };
 
 export const Badge = ({ children, variant = 'default', dot = false, className = '' }) => {

@@ -1,19 +1,22 @@
 import { forwardRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
 import { Spinner } from './Spinner';
 
+const MotionLink = motion.create(Link);
+
 const variantClasses = {
   primary:
-    'bg-terracotta text-white hover:bg-terracotta-hover hover:-translate-y-px active:translate-y-0 border border-terracotta shadow-sm focus-visible:ring-terracotta',
+    'bg-[#C66C48] text-white hover:bg-[#B65D3C] hover:-translate-y-px active:translate-y-0 border border-[#C66C48] shadow-sm focus-visible:ring-[#C66C48]',
   secondary:
-    'bg-ivory text-ink hover:bg-oat border border-sand hover:border-sand-strong focus-visible:ring-terracotta',
+    'bg-[#FFFCF7] text-[#282722] hover:bg-[#EDE6DB] border border-[#E5DED3] hover:border-[#D4C9BA] focus-visible:ring-[#C66C48]',
   outline:
-    'bg-transparent text-ink hover:bg-ivory border border-sand-strong hover:border-ink-muted focus-visible:ring-terracotta',
+    'bg-transparent text-[#282722] hover:bg-[#FFFCF7] border border-[#D4C9BA] hover:border-[#99948B] focus-visible:ring-[#C66C48]',
   ghost:
-    'bg-transparent text-ink-secondary hover:text-ink hover:bg-oat/80 border border-transparent focus-visible:ring-terracotta',
+    'bg-transparent text-[#77736B] hover:text-[#282722] hover:bg-[#EDE6DB]/80 border border-transparent focus-visible:ring-[#C66C48]',
   danger:
-    'bg-status-error text-white hover:bg-[#B34E42] border border-status-error focus-visible:ring-status-error',
+    'bg-[#C85C50] text-white hover:bg-[#B34E42] border border-[#C85C50] focus-visible:ring-[#C85C50]',
 };
 
 const sizeClasses = {
@@ -26,6 +29,7 @@ export const Button = forwardRef(
   (
     {
       children,
+      to = null,
       variant = 'primary',
       size = 'md',
       loading = false,
@@ -41,23 +45,18 @@ export const Button = forwardRef(
   ) => {
     const isDisabled = disabled || loading;
 
-    return (
-      <motion.button
-        ref={ref}
-        type={type}
-        disabled={isDisabled}
-        whileTap={isDisabled ? undefined : { scale: 0.99 }}
-        className={cn(
-          'inline-flex items-center justify-center font-medium transition-all duration-150',
-          'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
-          'disabled:opacity-55 disabled:cursor-not-allowed disabled:pointer-events-none',
-          variantClasses[variant] || variantClasses.primary,
-          sizeClasses[size] || sizeClasses.md,
-          fullWidth && 'w-full',
-          className
-        )}
-        {...props}
-      >
+    const sharedClasses = cn(
+      'inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer select-none',
+      'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F0E7]',
+      'disabled:opacity-55 disabled:cursor-not-allowed disabled:pointer-events-none',
+      variantClasses[variant] || variantClasses.primary,
+      sizeClasses[size] || sizeClasses.md,
+      fullWidth && 'w-full',
+      className
+    );
+
+    const content = (
+      <>
         {loading ? (
           <Spinner size="sm" className="border-current/30 border-t-current" />
         ) : leftIcon ? (
@@ -65,6 +64,33 @@ export const Button = forwardRef(
         ) : null}
         <span>{children}</span>
         {!loading && rightIcon ? <span className="inline-flex shrink-0">{rightIcon}</span> : null}
+      </>
+    );
+
+    if (to && !isDisabled) {
+      return (
+        <MotionLink
+          ref={ref}
+          to={to}
+          whileTap={{ scale: 0.99 }}
+          className={sharedClasses}
+          {...props}
+        >
+          {content}
+        </MotionLink>
+      );
+    }
+
+    return (
+      <motion.button
+        ref={ref}
+        type={type}
+        disabled={isDisabled}
+        whileTap={isDisabled ? undefined : { scale: 0.99 }}
+        className={sharedClasses}
+        {...props}
+      >
+        {content}
       </motion.button>
     );
   }

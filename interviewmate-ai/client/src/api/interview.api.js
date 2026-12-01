@@ -3,7 +3,7 @@ import api from './axios';
 export const interviewApi = {
   createInterview: async (payload) => {
     const { data } = await api.post('/interviews', payload, {
-      timeout: 65000,
+      timeout: 120000,
     });
     return data;
   },
@@ -31,7 +31,7 @@ export const interviewApi = {
     const response = await api.post(
       `/interviews/${interviewId}/evaluate`,
       {},
-      { timeout: 90000 }
+      { timeout: 120000 }
     );
     return { ...response.data, httpStatus: response.status };
   },

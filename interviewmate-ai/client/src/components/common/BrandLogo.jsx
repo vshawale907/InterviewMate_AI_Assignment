@@ -15,17 +15,17 @@ export const BrandLogo = ({ to = '/', compact = false, size = 'md', className = 
       )}
     >
       {compact ? (
-        <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-sand bg-ivory font-serif text-[20px] leading-none text-ink shadow-card">
-          m<span className="text-terracotta">.</span>
+        <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E5DED3] bg-[#FFFCF7] font-serif text-[20px] leading-none text-[#282722] shadow-card">
+          m<span className="text-[#C66C48]">.</span>
         </span>
       ) : (
         <span
           className={cn(
-            'font-serif leading-none tracking-[-0.02em] text-ink select-none',
+            'font-serif leading-none tracking-[-0.02em] text-[#282722] select-none',
             sizeClass
           )}
         >
-          morrow<span className="text-terracotta">.</span>
+          morrow<span className="text-[#C66C48]">.</span>
         </span>
       )}
     </Link>

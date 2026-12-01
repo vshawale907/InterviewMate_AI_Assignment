@@ -4,8 +4,8 @@ export const Card = ({ children, className = '', hover = false, padding = 'p-6',
   return (
     <div
       className={cn(
-        'rounded-[16px] border border-sand bg-ivory shadow-card',
-        hover && 'transition-all duration-200 hover:border-sand-strong hover:shadow-lift',
+        'rounded-[16px] border border-[#E5DED3] bg-[#FFFCF7] shadow-card',
+        hover && 'transition-all duration-200 hover:border-[#D4C9BA] hover:shadow-lift',
         padding,
         className
       )}
