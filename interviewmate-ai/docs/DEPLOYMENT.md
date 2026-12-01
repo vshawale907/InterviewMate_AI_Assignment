@@ -40,7 +40,7 @@ This guide walks through deploying **InterviewMate AI** across:
 | `JWT_EXPIRES_IN` | `7d` | Token lifetime |
 | `CLIENT_URL` | `https://your-app.vercel.app` | Exact deployed frontend URL (comma-separated if multiple; no wildcard `*`) |
 | `GEMINI_API_KEY` | `<your-gemini-key>` | From Google AI Studio |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Required model identifier |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Required model identifier |
 | `GEMINI_TIMEOUT_MS` | `45000` | Gives Gemini sufficient headroom for 10–20 question batches |
 
 4. Deploy and confirm `GET https://<your-backend-url>/api/health` returns:

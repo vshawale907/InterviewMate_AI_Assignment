@@ -82,9 +82,13 @@ const mapHttpError = async (response) => {
   };
 };
 
+const normalizeModelName = (model = '') =>
+  String(model).trim().replace(/^models\//i, '');
+
 /**
  * Calls Google Gemini with a prompt, enforces JSON-only output, strips code fences,
  * validates the parsed payload, and retries up to maxRetries on transient or format errors.
+ * Falls back across configured GEMINI_FALLBACK_MODELS if a model is overloaded/unavailable.
  */
 export const generateJsonFromGemini = async ({
   prompt,
@@ -101,9 +105,13 @@ export const generateJsonFromGemini = async ({
     );
   }
 
-  const endpoint = `${env.geminiApiBaseUrl}/models/${encodeURIComponent(
-    env.geminiModel
-  )}:generateContent`;
+  const candidateModels = [
+    ...new Set(
+      [env.geminiModel, ...(env.geminiFallbackModels || [])]
+        .map(normalizeModelName)
+        .filter(Boolean)
+    ),
+  ];
 
   const requestBody = {
     contents: [
@@ -126,98 +134,130 @@ export const generateJsonFromGemini = async ({
 
   let lastError = null;
 
-  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+  for (let modelIndex = 0; modelIndex < candidateModels.length; modelIndex += 1) {
+    const modelName = candidateModels[modelIndex];
+    const hasMoreModels = modelIndex < candidateModels.length - 1;
+    const endpoint = `${env.geminiApiBaseUrl}/models/${encodeURIComponent(
+      modelName
+    )}:generateContent`;
 
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': env.geminiApiKey,
-        },
-        body: JSON.stringify(requestBody),
-        signal: controller.signal,
-      });
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-      if (!response.ok) {
-        const mapped = await mapHttpError(response);
-        lastError = mapped.error;
-        if (!mapped.retryable || attempt === maxRetries) {
-          throw mapped.error;
-        }
-        await sleep(350 * (attempt + 1));
-        continue;
-      }
-
-      const payload = await response.json();
-      const rawText = extractCandidateText(payload);
-
-      if (!rawText) {
-        lastError = new AppError('Gemini returned an empty response. Please try again.', 502);
-        if (attempt === maxRetries) {
-          throw lastError;
-        }
-        await sleep(300 * (attempt + 1));
-        continue;
-      }
-
-      const cleaned = stripCodeFences(rawText);
-      let parsed;
       try {
-        parsed = JSON.parse(cleaned);
-      } catch {
-        lastError = new AppError(
-          'Gemini returned malformed JSON output. Please retry.',
-          502
-        );
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': env.geminiApiKey,
+          },
+          body: JSON.stringify(requestBody),
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          const mapped = await mapHttpError(response);
+          lastError = mapped.error;
+          if (!mapped.retryable) {
+            if (hasMoreModels && (response.status === 404 || response.status === 429)) {
+              break;
+            }
+            throw mapped.error;
+          }
+          if (attempt === maxRetries) {
+            if (hasMoreModels) {
+              break;
+            }
+            throw mapped.error;
+          }
+          await sleep(350 * (attempt + 1));
+          continue;
+        }
+
+        const payload = await response.json();
+        const rawText = extractCandidateText(payload);
+
+        if (!rawText) {
+          lastError = new AppError('Gemini returned an empty response. Please try again.', 502);
+          if (attempt === maxRetries) {
+            if (hasMoreModels) {
+              break;
+            }
+            throw lastError;
+          }
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+
+        const cleaned = stripCodeFences(rawText);
+        let parsed;
+        try {
+          parsed = JSON.parse(cleaned);
+        } catch {
+          lastError = new AppError(
+            'Gemini returned malformed JSON output. Please retry.',
+            502
+          );
+          if (attempt === maxRetries) {
+            if (hasMoreModels) {
+              break;
+            }
+            throw lastError;
+          }
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+
+        if (typeof validator === 'function') {
+          const validated = validator(parsed);
+          return validated;
+        }
+
+        return parsed;
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          lastError = new AppError(
+            'AI request timed out while waiting for Gemini. Please try again.',
+            504
+          );
+          if (attempt === maxRetries) {
+            if (hasMoreModels) {
+              break;
+            }
+            throw lastError;
+          }
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+
+        if (err instanceof AppError) {
+          lastError = err;
+          // Non-retryable client/config errors throw immediately unless fallback model is available for model-level 404/429
+          if (err.statusCode === 503 || (err.statusCode === 502 && err.message.includes('API key'))) {
+            throw err;
+          }
+          if (attempt === maxRetries) {
+            if (hasMoreModels) {
+              break;
+            }
+            throw err;
+          }
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+
+        lastError = new AppError(`Failed to communicate with Gemini API: ${err.message}`, 502);
         if (attempt === maxRetries) {
+          if (hasMoreModels) {
+            break;
+          }
           throw lastError;
         }
         await sleep(300 * (attempt + 1));
-        continue;
+      } finally {
+        clearTimeout(timer);
       }
-
-      if (typeof validator === 'function') {
-        const validated = validator(parsed);
-        return validated;
-      }
-
-      return parsed;
-    } catch (err) {
-      if (err.name === 'AbortError') {
-        lastError = new AppError(
-          'AI request timed out while waiting for Gemini. Please try again.',
-          504
-        );
-        if (attempt === maxRetries) {
-          throw lastError;
-        }
-        await sleep(300 * (attempt + 1));
-        continue;
-      }
-
-      if (err instanceof AppError) {
-        lastError = err;
-        // Non-retryable client/config errors throw immediately
-        if (err.statusCode === 503 || (err.statusCode === 502 && err.message.includes('API key'))) {
-          throw err;
-        }
-        if (attempt === maxRetries) {
-          throw err;
-        }
-        await sleep(300 * (attempt + 1));
-        continue;
-      }
-
-      lastError = new AppError(`Failed to communicate with Gemini API: ${err.message}`, 502);
-      if (attempt === maxRetries) {
-        throw lastError;
-      }
-      await sleep(300 * (attempt + 1));
-    } finally {
-      clearTimeout(timer);
     }
   }
 

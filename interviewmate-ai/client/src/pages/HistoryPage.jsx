@@ -31,7 +31,7 @@ const scoreBadgeVariant = (score) => {
   if (score === null || score === undefined) return 'default';
   if (score >= 75) return 'success';
   if (score >= 50) return 'warning';
-  return 'danger';
+  return 'brand';
 };
 
 const difficultyBadgeVariant = (difficulty) => {
@@ -134,9 +134,9 @@ export const HistoryPage = () => {
         {/* Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">Interview History</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Filter past mock interviews, compare scores, and revisit detailed AI reports.
+            <h2 className="font-serif text-3xl tracking-tight text-ink">Practice History</h2>
+            <p className="mt-1 text-sm text-ink-secondary">
+              Filter previous mock interviews, compare outcomes, and revisit coaching reports.
             </p>
           </div>
           <Button
@@ -150,15 +150,15 @@ export const HistoryPage = () => {
         {/* Filter & Sort Controls */}
         <Card className="p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
-              <Filter className="h-3.5 w-3.5 text-brand-400" />
+            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-ink-secondary">
+              <Filter className="h-3.5 w-3.5 text-terracotta" />
               Filters & Sorting
             </div>
             {hasActiveFilters ? (
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 text-xs font-medium text-brand-400 hover:text-brand-300"
+                className="inline-flex items-center gap-1 text-xs font-medium text-terracotta hover:text-terracotta-hover"
               >
                 <X className="h-3.5 w-3.5" />
                 Clear filters
@@ -178,7 +178,7 @@ export const HistoryPage = () => {
                     type="button"
                     aria-label="Clear role search"
                     onClick={() => setRoleSearch('')}
-                    className="rounded p-0.5 text-slate-400 hover:text-white"
+                    className="rounded p-0.5 text-ink-muted hover:text-ink"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -206,7 +206,7 @@ export const HistoryPage = () => {
               }}
             />
 
-            <div className="relative">
+            <div>
               <Select
                 placeholder=""
                 options={SORT_OPTIONS}
@@ -229,7 +229,7 @@ export const HistoryPage = () => {
           </Card>
         ) : error ? (
           <EmptyState
-            icon={<AlertCircle className="h-6 w-6 text-rose-400" />}
+            icon={<AlertCircle className="h-6 w-6 text-status-error" />}
             title="Could not load interview history"
             description={error}
             action={
@@ -241,15 +241,15 @@ export const HistoryPage = () => {
         ) : interviews.length === 0 ? (
           <EmptyState
             icon={<History className="h-6 w-6" />}
-            title={hasActiveFilters ? 'No matching interviews found' : 'No interviews yet'}
+            title={hasActiveFilters ? 'No matching sessions found' : 'No practice sessions yet'}
             description={
               hasActiveFilters
                 ? 'Try clearing or adjusting your role, category, or difficulty filters.'
-                : 'Take your first AI mock interview to start building your practice history.'
+                : 'Take your first mock interview to start building your personal coaching archive.'
             }
             action={
               hasActiveFilters ? (
-                <Button variant="outline" onClick={clearFilters}>
+                <Button variant="secondary" onClick={clearFilters}>
                   Clear Filters
                 </Button>
               ) : (
@@ -262,7 +262,7 @@ export const HistoryPage = () => {
             {/* Desktop Table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-800/80 bg-surface-950/60 text-xs uppercase tracking-wider text-slate-400">
+                <thead className="border-b border-sand bg-oat/55 text-xs uppercase tracking-wider text-ink-secondary">
                   <tr>
                     <th className="px-5 py-3.5 font-semibold">Role</th>
                     <th className="px-4 py-3.5 font-semibold">Category</th>
@@ -279,7 +279,7 @@ export const HistoryPage = () => {
                     <th className="px-5 py-3.5 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-sand">
                   {interviews.map((item) => {
                     const isFinished =
                       item.status === 'completed' || item.status === 'evaluated';
@@ -289,11 +289,8 @@ export const HistoryPage = () => {
                     const statusInfo = statusBadge(item.status);
 
                     return (
-                      <tr
-                        key={item._id}
-                        className="transition-colors hover:bg-surface-850/60"
-                      >
-                        <td className="px-5 py-4 font-medium text-white">{item.jobRole}</td>
+                      <tr key={item._id} className="transition-colors hover:bg-cream/60">
+                        <td className="px-5 py-4 font-medium text-ink">{item.jobRole}</td>
                         <td className="px-4 py-4">
                           <Badge variant="brand">{item.category}</Badge>
                         </td>
@@ -302,7 +299,7 @@ export const HistoryPage = () => {
                             {item.difficulty}
                           </Badge>
                         </td>
-                        <td className="px-4 py-4 text-slate-300">{item.totalQuestions}</td>
+                        <td className="px-4 py-4 text-ink-secondary">{item.totalQuestions}</td>
                         <td className="px-4 py-4">
                           <Badge variant={statusInfo.variant} dot>
                             {statusInfo.label}
@@ -314,17 +311,17 @@ export const HistoryPage = () => {
                               {item.overallScore}/100
                             </Badge>
                           ) : (
-                            <span className="text-xs text-slate-500">—</span>
+                            <span className="text-xs text-ink-muted">—</span>
                           )}
                         </td>
-                        <td className="px-4 py-4 text-xs text-slate-400">
+                        <td className="px-4 py-4 text-xs text-ink-secondary">
                           {new Date(item.createdAt).toLocaleDateString()}
                         </td>
                         <td className="px-5 py-4 text-right">
                           <Link to={targetPath}>
                             <Button
                               size="sm"
-                              variant="outline"
+                              variant="secondary"
                               rightIcon={<ExternalLink className="h-3.5 w-3.5" />}
                             >
                               {isFinished ? 'Report' : 'Resume'}
@@ -339,7 +336,7 @@ export const HistoryPage = () => {
             </div>
 
             {/* Mobile Cards */}
-            <div className="divide-y divide-slate-800/70 md:hidden">
+            <div className="divide-y divide-sand md:hidden">
               {interviews.map((item) => {
                 const isFinished = item.status === 'completed' || item.status === 'evaluated';
                 const targetPath = isFinished
@@ -351,8 +348,8 @@ export const HistoryPage = () => {
                   <div key={item._id} className="space-y-3 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-white">{item.jobRole}</p>
-                        <p className="mt-0.5 text-xs text-slate-400">
+                        <p className="font-semibold text-ink">{item.jobRole}</p>
+                        <p className="mt-0.5 text-xs text-ink-secondary">
                           {new Date(item.createdAt).toLocaleDateString()} • {item.totalQuestions}{' '}
                           questions
                         </p>
@@ -374,7 +371,7 @@ export const HistoryPage = () => {
                         </Badge>
                       </div>
                       <Link to={targetPath}>
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="secondary">
                           {isFinished ? 'View Report' : 'Resume'}
                         </Button>
                       </Link>
@@ -385,11 +382,10 @@ export const HistoryPage = () => {
             </div>
 
             {/* Pagination Footer */}
-            <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 bg-surface-950/40 px-5 py-3.5 sm:flex-row">
-              <p className="text-xs text-slate-400">
-                Showing page <span className="font-semibold text-slate-200">{pagination.page}</span>{' '}
-                of{' '}
-                <span className="font-semibold text-slate-200">
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-sand bg-cream/60 px-5 py-3.5 sm:flex-row">
+              <p className="text-xs text-ink-secondary">
+                Showing page <span className="font-semibold text-ink">{pagination.page}</span> of{' '}
+                <span className="font-semibold text-ink">
                   {Math.max(1, pagination.totalPages)}
                 </span>{' '}
                 ({pagination.total} total)
@@ -398,7 +394,7 @@ export const HistoryPage = () => {
               <div className="flex items-center gap-2">
                 <Button
                   size="sm"
-                  variant="outline"
+                  variant="secondary"
                   disabled={!pagination.hasPrevPage}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   leftIcon={<ChevronLeft className="h-4 w-4" />}
@@ -407,7 +403,7 @@ export const HistoryPage = () => {
                 </Button>
                 <Button
                   size="sm"
-                  variant="outline"
+                  variant="secondary"
                   disabled={!pagination.hasNextPage}
                   onClick={() => setPage((p) => p + 1)}
                   rightIcon={<ChevronRight className="h-4 w-4" />}
