@@ -1,28 +1,28 @@
 import { cn } from '../../utils/cn';
 
 const variantClasses = {
-  default: 'bg-slate-800/90 text-slate-300 border-slate-700/80',
-  brand: 'bg-brand-500/15 text-brand-200 border-brand-500/30',
-  success: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  warning: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  danger: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  info: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  default: 'bg-oat text-ink-secondary border-sand',
+  brand: 'bg-terracotta-soft text-terracotta-hover border-terracotta/25',
+  success: 'bg-sage-soft text-sage-deep border-sage/30',
+  warning: 'bg-gold-soft text-gold-deep border-gold/60',
+  danger: 'bg-[#F9E3E0] text-[#9E4237] border-status-error/30',
+  info: 'bg-rose-soft text-rose-deep border-rose/45',
 };
 
 const dotClasses = {
-  default: 'bg-slate-400',
-  brand: 'bg-brand-400',
-  success: 'bg-emerald-400',
-  warning: 'bg-amber-400',
-  danger: 'bg-rose-400',
-  info: 'bg-sky-400',
+  default: 'bg-ink-muted',
+  brand: 'bg-terracotta',
+  success: 'bg-sage',
+  warning: 'bg-status-warning',
+  danger: 'bg-status-error',
+  info: 'bg-rose-deep',
 };
 
 export const Badge = ({ children, variant = 'default', dot = false, className = '' }) => {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-0.5 text-xs font-medium',
         variantClasses[variant] || variantClasses.default,
         className
       )}

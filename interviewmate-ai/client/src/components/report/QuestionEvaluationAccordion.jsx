@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ChevronDown, Lightbulb, MessageSquare, Sparkles } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronDown, Lightbulb, MessageSquare } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { Badge, Button, Card } from '../ui';
 
 const getScoreBadgeVariant = (score, skipped) => {
   if (skipped) return 'warning';
   if (score >= 7.5) return 'success';
-  if (score >= 5) return 'brand';
-  return 'danger';
+  if (score >= 5) return 'default';
+  return 'brand';
 };
 
 export const QuestionEvaluationAccordion = ({ items = [] }) => {
@@ -38,8 +38,8 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold text-white">
-          Question-by-Question Breakdown ({items.length})
+        <h3 className="font-serif text-2xl text-ink">
+          Question-by-Question Review ({items.length})
         </h3>
         <Button variant="ghost" size="sm" onClick={handleToggleAll}>
           {allExpanded ? 'Collapse All' : 'Expand All'}
@@ -58,11 +58,11 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                 type="button"
                 onClick={() => toggleItem(question.id)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-surface-850/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-400"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-cream/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terracotta"
               >
-                <div className="min-w-0 flex-1 space-y-1">
+                <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-brand-400">
+                    <span className="font-mono text-xs font-semibold text-terracotta">
                       Q{String(question.order).padStart(2, '0')}
                     </span>
                     <Badge variant="default">{question.topic}</Badge>
@@ -70,12 +70,12 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                       {isSkipped ? 'Skipped (0 / 10)' : `${score} / 10`}
                     </Badge>
                   </div>
-                  <p className="truncate text-sm font-medium text-slate-100">{question.text}</p>
+                  <p className="truncate text-sm font-medium text-ink">{question.text}</p>
                 </div>
 
                 <ChevronDown
                   className={cn(
-                    'h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200',
+                    'h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200',
                     isOpen && 'rotate-180'
                   )}
                 />
@@ -88,35 +88,35 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="overflow-hidden border-t border-slate-800/80"
+                    className="overflow-hidden border-t border-sand"
                   >
                     <div className="space-y-5 px-5 py-5">
                       {/* Full Question */}
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                           Question
                         </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-slate-100">
+                        <p className="mt-1.5 text-[15px] leading-relaxed text-ink">
                           {question.text}
                         </p>
                       </div>
 
                       {/* Candidate Answer */}
-                      <div className="rounded-xl border border-slate-800 bg-surface-950/70 p-4">
+                      <div className="rounded-[12px] border border-sand bg-cream/70 p-4">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                            <MessageSquare className="h-3.5 w-3.5 text-brand-400" />
-                            Your Answer
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+                            <MessageSquare className="h-3.5 w-3.5 text-terracotta" />
+                            Your Response
                           </span>
                           {answer?.timeTaken ? (
-                            <span className="font-mono text-[11px] text-slate-500">
+                            <span className="font-mono text-[11px] text-ink-muted">
                               {answer.timeTaken}s spent
                             </span>
                           ) : null}
                         </div>
-                        <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-300">
+                        <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink-secondary">
                           {isSkipped
-                            ? 'Question was skipped — no answer submitted.'
+                            ? 'This question was skipped — review the suggested guide below to practice it next time.'
                             : answer.answerText}
                         </p>
                       </div>
@@ -133,10 +133,10 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                             ].map(([label, val]) => (
                               <div
                                 key={label}
-                                className="rounded-xl border border-slate-800 bg-surface-900/70 px-3 py-2 text-center"
+                                className="rounded-[10px] border border-sand bg-oat/45 px-3 py-2.5 text-center"
                               >
-                                <p className="text-[11px] text-slate-400">{label}</p>
-                                <p className="mt-0.5 font-mono text-sm font-semibold text-white">
+                                <p className="text-[11px] text-ink-secondary">{label}</p>
+                                <p className="mt-0.5 font-mono text-sm font-semibold text-ink">
                                   {val ?? 0} / 10
                                 </p>
                               </div>
@@ -144,26 +144,26 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                           </div>
 
                           <div className="space-y-1.5">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                              AI Feedback
+                            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                              Coaching Notes
                             </p>
-                            <p className="text-sm leading-relaxed text-slate-300">
+                            <p className="text-sm leading-relaxed text-ink-secondary">
                               {evaluation.feedback}
                             </p>
                           </div>
 
-                          {(evaluation.strengths?.length > 0 ||
-                            evaluation.improvements?.length > 0) ? (
+                          {evaluation.strengths?.length > 0 ||
+                          evaluation.improvements?.length > 0 ? (
                             <div className="grid gap-4 sm:grid-cols-2">
                               {evaluation.strengths?.length > 0 ? (
-                                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3.5">
-                                  <p className="text-xs font-semibold text-emerald-300">
+                                <div className="rounded-[12px] border border-sage/30 bg-sage-soft/60 p-3.5">
+                                  <p className="text-xs font-semibold text-sage-deep">
                                     What Worked Well
                                   </p>
-                                  <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+                                  <ul className="mt-2 space-y-1.5 text-xs text-ink">
                                     {evaluation.strengths.map((point, idx) => (
                                       <li key={idx} className="flex items-start gap-2">
-                                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage-deep" />
                                         <span>{point}</span>
                                       </li>
                                     ))}
@@ -172,14 +172,14 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                               ) : null}
 
                               {evaluation.improvements?.length > 0 ? (
-                                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5">
-                                  <p className="text-xs font-semibold text-amber-300">
-                                    How to Improve
+                                <div className="rounded-[12px] border border-terracotta/25 bg-terracotta-soft/45 p-3.5">
+                                  <p className="text-xs font-semibold text-terracotta-hover">
+                                    How to Make It Stronger
                                   </p>
-                                  <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+                                  <ul className="mt-2 space-y-1.5 text-xs text-ink">
                                     {evaluation.improvements.map((point, idx) => (
                                       <li key={idx} className="flex items-start gap-2">
-                                        <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                                        <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta" />
                                         <span>{point}</span>
                                       </li>
                                     ))}
@@ -189,12 +189,12 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                             </div>
                           ) : null}
 
-                          <div className="rounded-xl border border-brand-500/25 bg-brand-500/10 p-4">
-                            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-300">
-                              <Sparkles className="h-3.5 w-3.5" />
-                              Ideal Answer Guide
+                          <div className="rounded-[12px] border border-sand-strong bg-oat/55 p-4">
+                            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta-hover">
+                              <BookOpen className="h-3.5 w-3.5" />
+                              Suggested Stronger Answer
                             </p>
-                            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+                            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink">
                               {evaluation.idealAnswer}
                             </p>
                           </div>

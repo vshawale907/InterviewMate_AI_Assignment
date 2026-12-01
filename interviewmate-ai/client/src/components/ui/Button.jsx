@@ -5,21 +5,21 @@ import { Spinner } from './Spinner';
 
 const variantClasses = {
   primary:
-    'bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700 shadow-glow border border-brand-500/40 focus-visible:ring-brand-400',
+    'bg-terracotta text-white hover:bg-terracotta-hover hover:-translate-y-px active:translate-y-0 border border-terracotta shadow-sm focus-visible:ring-terracotta',
   secondary:
-    'bg-surface-800 text-slate-100 hover:bg-surface-700 border border-slate-700/80 focus-visible:ring-slate-400',
+    'bg-ivory text-ink hover:bg-oat border border-sand hover:border-sand-strong focus-visible:ring-terracotta',
   outline:
-    'bg-transparent text-slate-200 hover:bg-surface-800/80 border border-slate-700 hover:border-slate-600 focus-visible:ring-brand-400',
+    'bg-transparent text-ink hover:bg-ivory border border-sand-strong hover:border-ink-muted focus-visible:ring-terracotta',
   ghost:
-    'bg-transparent text-slate-300 hover:text-white hover:bg-surface-800/70 border border-transparent focus-visible:ring-slate-400',
+    'bg-transparent text-ink-secondary hover:text-ink hover:bg-oat/80 border border-transparent focus-visible:ring-terracotta',
   danger:
-    'bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-500/40 focus-visible:ring-rose-400',
+    'bg-status-error text-white hover:bg-[#B34E42] border border-status-error focus-visible:ring-status-error',
 };
 
 const sizeClasses = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-10 px-4 text-sm gap-2 rounded-xl',
-  lg: 'h-11 px-5 text-sm gap-2 rounded-xl',
+  sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-[10px]',
+  md: 'h-10 px-4 text-sm gap-2 rounded-[11px]',
+  lg: 'h-11 px-5 text-[15px] gap-2 rounded-[12px]',
 };
 
 export const Button = forwardRef(
@@ -46,10 +46,10 @@ export const Button = forwardRef(
         ref={ref}
         type={type}
         disabled={isDisabled}
-        whileTap={isDisabled ? undefined : { scale: 0.98 }}
+        whileTap={isDisabled ? undefined : { scale: 0.99 }}
         className={cn(
-          'inline-flex items-center justify-center font-medium transition-colors duration-150',
-          'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950',
+          'inline-flex items-center justify-center font-medium transition-all duration-150',
+          'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
           'disabled:opacity-55 disabled:cursor-not-allowed disabled:pointer-events-none',
           variantClasses[variant] || variantClasses.primary,
           sizeClasses[size] || sizeClasses.md,

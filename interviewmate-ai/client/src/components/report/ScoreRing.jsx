@@ -4,33 +4,33 @@ import { Badge } from '../ui';
 const getScoreMeta = (score) => {
   if (score >= 80) {
     return {
-      label: 'Excellent',
-      stroke: '#34D399',
+      label: 'Strong Command',
+      stroke: '#788269',
       badgeVariant: 'success',
-      textClass: 'text-emerald-300',
+      textClass: 'text-sage-deep',
     };
   }
   if (score >= 65) {
     return {
-      label: 'Strong',
-      stroke: '#818CF8',
-      badgeVariant: 'brand',
-      textClass: 'text-brand-200',
+      label: 'Solid Foundation',
+      stroke: '#C39443',
+      badgeVariant: 'warning',
+      textClass: 'text-gold-deep',
     };
   }
   if (score >= 45) {
     return {
-      label: 'Developing',
-      stroke: '#FBBF24',
-      badgeVariant: 'warning',
-      textClass: 'text-amber-300',
+      label: 'Building Momentum',
+      stroke: '#C66C48',
+      badgeVariant: 'brand',
+      textClass: 'text-terracotta-hover',
     };
   }
   return {
-    label: 'Needs Practice',
-    stroke: '#FB7185',
-    badgeVariant: 'danger',
-    textClass: 'text-rose-300',
+    label: 'Room to Grow',
+    stroke: '#C85C50',
+    badgeVariant: 'info',
+    textClass: 'text-rose-deep',
   };
 };
 
@@ -50,7 +50,7 @@ export const ScoreRing = ({ score = 0, size = 148, strokeWidth = 11 }) => {
             cy={size / 2}
             r={radius}
             fill="transparent"
-            stroke="#1E293B"
+            stroke="#EDE6DB"
             strokeWidth={strokeWidth}
           />
           <motion.circle
@@ -64,15 +64,13 @@ export const ScoreRing = ({ score = 0, size = 148, strokeWidth = 11 }) => {
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             animate={{ strokeDashoffset: dashOffset }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
+            transition={{ duration: 0.75, ease: 'easeOut' }}
           />
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-extrabold tracking-tight text-white">
-            {safeScore}
-          </span>
-          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+          <span className="font-serif text-4xl tracking-tight text-ink">{safeScore}</span>
+          <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
             out of 100
           </span>
         </div>
