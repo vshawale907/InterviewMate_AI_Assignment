@@ -6,5 +6,3 @@ export const historyApi = {
     return data;
   },
 };
-
-export const getInterviewHistory = historyApi.getInterviews;

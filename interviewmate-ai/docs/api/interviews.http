@@ -8,11 +8,15 @@ Content-Type: {{contentType}}
 
 {
   "email": "aarav.sharma@example.com",
-  "password": "Password123"
+  "password": "12345678"
 }
 
 ### Capture token
 @authToken = {{loginUser.response.body.data.token}}
+
+### 1b. List Interview History (with filters, sorting, and pagination)
+GET {{baseUrl}}/interviews?page=1&limit=10&category=Technical&sortBy=score&sortOrder=desc
+Authorization: Bearer {{authToken}}
 
 ### 2. Create Interview & Generate AI Questions
 # @name createInterview
