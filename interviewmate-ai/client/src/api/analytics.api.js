@@ -6,5 +6,3 @@ export const analyticsApi = {
     return data;
   },
 };
-
-export const getAnalyticsOverview = analyticsApi.getOverview;

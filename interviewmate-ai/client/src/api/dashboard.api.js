@@ -6,5 +6,3 @@ export const dashboardApi = {
     return data;
   },
 };
-
-export const getDashboardStats = dashboardApi.getStats;
