@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5000/api
+@contentType = application/json
+
+### 1. Login to get JWT token
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "aarav.sharma@example.com",
+  "password": "12345678"
+}
+
+@authToken = {{loginUser.response.body.data.token}}
+
+### 2. Get Dashboard Stats (KPIs, recent 5 interviews, category averages, score trend)
+GET {{baseUrl}}/dashboard/stats
+Authorization: Bearer {{authToken}}
+
+### 3. Get Performance Analytics Overview (trends, topics, categories, completion, weak areas)
+GET {{baseUrl}}/analytics/overview
+Authorization: Bearer {{authToken}}
