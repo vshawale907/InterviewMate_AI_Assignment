@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { PageTransition } from '../components/common/PageTransition';
 import { Button, EmptyState } from '../components/ui';
@@ -13,9 +12,9 @@ export const NotFoundPage = () => {
             title="Page not found"
             description="The page you requested does not exist or has been moved."
             action={
-              <Link to="/">
-                <Button leftIcon={<ArrowLeft className="h-4 w-4" />}>Back to Home</Button>
-              </Link>
+              <Button to="/" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                Back to Home
+              </Button>
             }
           />
         </div>
