@@ -46,7 +46,6 @@ export const Modal = ({
           role="dialog"
           aria-modal="true"
         >
-          {/* Warm dark charcoal backdrop so background blurs and recedes cleanly */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -57,7 +56,6 @@ export const Modal = ({
             style={{ backgroundColor: 'rgba(40, 39, 34, 0.45)', backdropFilter: 'blur(4px)' }}
           />
 
-          {/* Solid warm ivory modal surface */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

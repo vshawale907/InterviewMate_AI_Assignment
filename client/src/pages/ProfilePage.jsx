@@ -204,7 +204,6 @@ export const ProfilePage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Profile Summary Card */}
         <Card>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
@@ -244,7 +243,6 @@ export const ProfilePage = () => {
         </Card>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {/* Edit Profile Details */}
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle>Profile Details</CardTitle>
@@ -341,7 +339,6 @@ export const ProfilePage = () => {
             </CardContent>
           </Card>
 
-          {/* Change Password */}
           <Card>
             <CardHeader>
               <CardTitle>Security</CardTitle>

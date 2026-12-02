@@ -178,7 +178,6 @@ export const NewInterviewPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <Badge variant="brand" dot>
@@ -194,7 +193,6 @@ export const NewInterviewPage = () => {
           </div>
         </div>
 
-        {/* Error Banner with Retry */}
         {serverError ? (
           <div
             role="alert"
@@ -221,9 +219,7 @@ export const NewInterviewPage = () => {
         ) : null}
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {/* Left Configuration Column */}
           <div className="space-y-6 lg:col-span-2">
-            {/* 1. Job Role Selector */}
             <Card>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -288,7 +284,6 @@ export const NewInterviewPage = () => {
               ) : null}
             </Card>
 
-            {/* 2. Category Cards */}
             <Card>
               <div className="mb-4 flex items-center gap-2.5">
                 <Layers className="h-4 w-4 text-terracotta" />
@@ -344,7 +339,6 @@ export const NewInterviewPage = () => {
               </div>
             </Card>
 
-            {/* 3. Difficulty & Question Count */}
             <Card>
               <div className="mb-5 flex items-center gap-2.5">
                 <SlidersHorizontal className="h-4 w-4 text-terracotta" />
@@ -354,7 +348,6 @@ export const NewInterviewPage = () => {
               </div>
 
               <div className="space-y-6">
-                {/* Difficulty Toggle */}
                 <div>
                   <label className="mb-2.5 block text-[13px] font-medium text-ink">
                     Difficulty Level
@@ -387,7 +380,6 @@ export const NewInterviewPage = () => {
                   </div>
                 </div>
 
-                {/* Question Count Slider */}
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <label
@@ -434,7 +426,6 @@ export const NewInterviewPage = () => {
                   </div>
                 </div>
 
-                {/* Time Per Question */}
                 <div>
                   <label className="mb-2.5 flex items-center gap-1.5 text-[13px] font-medium text-ink">
                     <Clock className="h-3.5 w-3.5 text-ink-secondary" />
@@ -463,7 +454,6 @@ export const NewInterviewPage = () => {
             </Card>
           </div>
 
-          {/* Right Summary Panel */}
           <div className="lg:col-span-1">
             <Card className="sticky top-24 border-sand-strong">
               <h3 className="font-serif text-2xl text-ink">Session Summary</h3>

@@ -2,14 +2,9 @@ import mongoose from 'mongoose';
 import { EvaluationReport } from '../models/EvaluationReport.js';
 import { Interview } from '../models/Interview.js';
 
-/**
- * Get dashboard statistics for a user.
- * Returns totals, avg/best score, recent 5 interviews, category-wise averages, and score trend.
- */
 export async function getDashboardStats(userId) {
   const uid = new mongoose.Types.ObjectId(userId);
 
-  // 1. Counts: total, completed (completed + evaluated), evaluated
   const countAgg = await Interview.aggregate([
     { $match: { user: uid } },
     {
@@ -28,7 +23,6 @@ export async function getDashboardStats(userId) {
 
   const counts = countAgg[0] || { total: 0, completed: 0, evaluated: 0 };
 
-  // 2. Score stats: average and best overallScore from EvaluationReport
   const scoreAgg = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     {
@@ -42,7 +36,6 @@ export async function getDashboardStats(userId) {
 
   const scores = scoreAgg[0] || { avgScore: null, bestScore: null };
 
-  // 3. Recent 5 interviews with score joined from EvaluationReport
   const recent = await Interview.aggregate([
     { $match: { user: uid } },
     { $sort: { updatedAt: -1, createdAt: -1 } },
@@ -72,7 +65,6 @@ export async function getDashboardStats(userId) {
     },
   ]);
 
-  // 4. Skill / category-wise average scores
   const categoryAgg = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     {
@@ -102,7 +94,6 @@ export async function getDashboardStats(userId) {
     },
   ]);
 
-  // 5. Score trend (latest 10 evaluations ordered chronologically)
   const trendAgg = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     { $sort: { createdAt: -1 } },

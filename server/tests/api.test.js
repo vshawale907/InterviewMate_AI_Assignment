@@ -286,10 +286,8 @@ describe('InterviewMate AI Backend Integration Tests', () => {
         .post(`/api/interviews/${interviewId}/evaluate`)
         .set(authA);
       expect(evalRes.status).toBe(200);
-      // Computed deterministically from criteriaBreakdown: Q1=7.8, Q2=7.5, Q3=7.5 => 22.8/30 => 76
       expect(evalRes.body.data.report.overallScore).toBe(76);
 
-      // Second evaluate call returns cached report without calling Gemini again
       const cachedRes = await request(app)
         .post(`/api/interviews/${interviewId}/evaluate`)
         .set(authA);

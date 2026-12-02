@@ -195,7 +195,6 @@ const validateAndNormalizeEvaluation = (parsed, sourceItems) => {
     communication: clampScore(sumCriteria.communication / count),
   };
 
-  // Compute overallScore (0-100) server-side strictly from question scores
   const overallScore = Math.min(
     100,
     Math.max(0, Math.round((sumCriteria.totalScore / (count * 10)) * 100))

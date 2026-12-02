@@ -47,7 +47,6 @@ const saveStoredDrafts = (interviewId, drafts) => {
   try {
     sessionStorage.setItem(getDraftStorageKey(interviewId), JSON.stringify(drafts));
   } catch {
-    // Ignore storage quota errors
   }
 };
 
@@ -55,7 +54,6 @@ const clearStoredDrafts = (interviewId) => {
   try {
     sessionStorage.removeItem(getDraftStorageKey(interviewId));
   } catch {
-    // Ignore
   }
 };
 
@@ -81,7 +79,6 @@ export const InterviewSessionPage = () => {
   const [failedAction, setFailedAction] = useState(null);
   const [validationError, setValidationError] = useState('');
 
-  // Optional real microphone & live Web Audio waveform state (inactive by default)
   const [micActive, setMicActive] = useState(false);
   const [micLevels, setMicLevels] = useState(() => Array(WAVEFORM_BARS).fill(0));
   const [micStatusText, setMicStatusText] = useState('Microphone off');
@@ -108,7 +105,6 @@ export const InterviewSessionPage = () => {
         recognitionRef.current.onend = null;
         recognitionRef.current.stop();
       } catch {
-        // Ignore stop errors
       }
       recognitionRef.current = null;
     }
@@ -193,7 +189,6 @@ export const InterviewSessionPage = () => {
             try {
               recognition.start();
             } catch {
-              // Ignore restart failures
             }
           }
         };
@@ -219,7 +214,6 @@ export const InterviewSessionPage = () => {
     }
   };
 
-  // Load or resume session on mount
   const initSession = useCallback(async () => {
     setLoading(true);
     setLoadError('');
@@ -286,7 +280,6 @@ export const InterviewSessionPage = () => {
     initSession();
   }, [initSession]);
 
-  // Accidental tab-close warning while session is active
   useEffect(() => {
     if (!interview || interview.status !== 'in_progress' || finishing) {
       return undefined;
@@ -381,7 +374,6 @@ export const InterviewSessionPage = () => {
     [currentIndex, id, moveToQuestion, questions.length]
   );
 
-  // Per-question countdown timer (respects Pause state)
   useEffect(() => {
     if (
       loading ||
@@ -405,7 +397,6 @@ export const InterviewSessionPage = () => {
     return () => clearInterval(timerId);
   }, [loading, interview, currentQuestion, secondsLeft, isPaused, isFinishModalOpen]);
 
-  // Handle timer expiry once per question
   useEffect(() => {
     if (
       loading ||
@@ -588,10 +579,8 @@ export const InterviewSessionPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Distraction-Free Session Header */}
         <Card className="p-4 sm:p-5">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            {/* Interviewer Identity + Question Counter */}
             <div className="flex items-start gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-sand-strong bg-oat font-serif text-lg text-ink">
                 M<span className="text-terracotta">.</span>
@@ -626,7 +615,6 @@ export const InterviewSessionPage = () => {
               </div>
             </div>
 
-            {/* Timer + Pause + End Session */}
             <div className="flex flex-wrap items-center gap-2.5">
               <div
                 aria-live="polite"
@@ -665,7 +653,6 @@ export const InterviewSessionPage = () => {
             </div>
           </div>
 
-          {/* Progress Bar */}
           <div className="mt-4">
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-oat">
               <div
@@ -681,7 +668,6 @@ export const InterviewSessionPage = () => {
           </div>
         </Card>
 
-        {/* Action Failure Retry Banner */}
         {actionError ? (
           <div
             role="alert"
@@ -709,7 +695,6 @@ export const InterviewSessionPage = () => {
         ) : null}
 
         <div className="grid gap-6 lg:grid-cols-4">
-          {/* Active Question Focus Panel */}
           <div className="lg:col-span-3">
             <AnimatePresence mode="wait">
               <motion.div
@@ -739,12 +724,10 @@ export const InterviewSessionPage = () => {
                     ) : null}
                   </div>
 
-                  {/* Primary Question Focus */}
                   <h3 className="font-serif text-2xl leading-snug text-ink sm:text-[28px]">
                     {currentQuestion.text}
                   </h3>
 
-                  {/* Optional Voice Controls & Real Audio Waveform */}
                   <div className="mt-6 flex flex-col justify-between gap-3 rounded-[12px] border border-sand bg-cream/70 px-4 py-3 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
                       <Button
@@ -772,7 +755,6 @@ export const InterviewSessionPage = () => {
                       </span>
                     </div>
 
-                    {/* Audio Waveform (strictly reactive when mic is active; calm static baseline when off) */}
                     <div
                       aria-label={micActive ? 'Live microphone audio waveform' : 'Microphone inactive'}
                       className="flex h-6 items-center gap-1"
@@ -792,7 +774,6 @@ export const InterviewSessionPage = () => {
                     </div>
                   </div>
 
-                  {/* Response Textarea */}
                   <div className="mt-5 space-y-2">
                     <div className="flex items-center justify-between">
                       <label
@@ -828,7 +809,6 @@ export const InterviewSessionPage = () => {
                     ) : null}
                   </div>
 
-                  {/* Action Controls */}
                   <div className="mt-6 flex flex-col-reverse justify-between gap-3 border-t border-sand pt-5 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-2">
                       <Button
@@ -873,7 +853,6 @@ export const InterviewSessionPage = () => {
             </AnimatePresence>
           </div>
 
-          {/* Question Navigator Sidebar */}
           <div className="lg:col-span-1">
             <Card className="sticky top-24 p-5">
               <h3 className="text-sm font-semibold text-ink">Question Navigator</h3>
@@ -940,7 +919,6 @@ export const InterviewSessionPage = () => {
         </div>
       </div>
 
-      {/* Confirm Finish Modal */}
       <Modal
         isOpen={isFinishModalOpen}
         onClose={() => {

@@ -186,7 +186,6 @@ export const DashboardPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Editorial Welcome Banner */}
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div className="max-w-xl">
@@ -220,7 +219,6 @@ export const DashboardPage = () => {
           </div>
         </Card>
 
-        {/* Global Error Banner */}
         {error ? (
           <Card className="border-status-error/35 bg-[#F9E3E0] p-4">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -240,7 +238,6 @@ export const DashboardPage = () => {
           </Card>
         ) : null}
 
-        {/* Stat Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             label="Completed Sessions"
@@ -284,7 +281,6 @@ export const DashboardPage = () => {
           />
         </div>
 
-        {/* First-time empty state */}
         {isFirstTimeUser ? (
           <EmptyState
             icon={<Compass className="h-6 w-6" />}
@@ -301,9 +297,7 @@ export const DashboardPage = () => {
           />
         ) : (
           <>
-            {/* Charts Grid */}
             <div className="grid gap-6 lg:grid-cols-2">
-              {/* Score Improvement Line Chart */}
               <Card>
                 <div className="mb-4 flex items-center justify-between">
                   <div>
@@ -360,7 +354,6 @@ export const DashboardPage = () => {
                 )}
               </Card>
 
-              {/* Category Scores Bar Chart */}
               <Card>
                 <div className="mb-4 flex items-center justify-between">
                   <div>
@@ -426,7 +419,6 @@ export const DashboardPage = () => {
               </Card>
             </div>
 
-            {/* Recent Sessions + Recommended Next Practice */}
             <div className="grid gap-6 lg:grid-cols-3">
               <Card className="lg:col-span-2">
                 <div className="mb-4 flex items-center justify-between gap-3">
@@ -507,7 +499,6 @@ export const DashboardPage = () => {
                 )}
               </Card>
 
-              {/* Recommended Next Practice */}
               <Card className="flex flex-col justify-between bg-oat/55">
                 <div>
                   <Badge variant="success">Recommended Next</Badge>

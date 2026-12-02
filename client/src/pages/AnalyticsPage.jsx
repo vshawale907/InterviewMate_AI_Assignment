@@ -163,7 +163,6 @@ export const AnalyticsPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <Badge variant="default" dot>
@@ -184,7 +183,6 @@ export const AnalyticsPage = () => {
           </Button>
         </div>
 
-        {/* 1. Score Improvement Over Time */}
         <Card>
           <div className="mb-4 flex items-center justify-between">
             <div>
@@ -232,9 +230,7 @@ export const AnalyticsPage = () => {
           )}
         </Card>
 
-        {/* 2. Topic-Wise Bar + Category Radar */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Topic-wise Performance */}
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
@@ -301,7 +297,6 @@ export const AnalyticsPage = () => {
             )}
           </Card>
 
-          {/* Category Radar */}
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
@@ -357,9 +352,7 @@ export const AnalyticsPage = () => {
           </Card>
         </div>
 
-        {/* 3. Completion Donut + Topics to Strengthen */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Completion Donut */}
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>
@@ -436,7 +429,6 @@ export const AnalyticsPage = () => {
             )}
           </Card>
 
-          {/* Focus Topics & Recommended Practice */}
           <Card>
             <div className="mb-4 flex items-center justify-between">
               <div>

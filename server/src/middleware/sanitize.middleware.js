@@ -1,9 +1,5 @@
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
-/**
- * Recursively strip MongoDB operator keys ($-prefixed or containing dots)
- * and prototype-pollution keys in-place.
- */
 const sanitizeObject = (value) => {
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i += 1) {

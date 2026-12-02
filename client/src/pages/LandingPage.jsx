@@ -58,7 +58,6 @@ export const LandingPage = () => {
   return (
     <PageTransition>
       <div className="min-h-screen bg-cream text-ink">
-        {/* Navbar */}
         <header className="sticky top-0 z-20 border-b border-sand bg-cream/90 backdrop-blur-md">
           <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-12">
             <BrandLogo to="/" />
@@ -82,7 +81,6 @@ export const LandingPage = () => {
           </div>
         </header>
 
-        {/* Hero Section */}
         <main className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-10 xl:px-12">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -153,7 +151,6 @@ export const LandingPage = () => {
             </div>
           </motion.div>
 
-          {/* Editorial Preview Strip */}
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {CAPABILITIES.map((item, idx) => {
               const Icon = item.icon;
@@ -180,7 +177,6 @@ export const LandingPage = () => {
             })}
           </div>
 
-          {/* Workflow Section */}
           <section className="mt-16 rounded-[20px] border border-sand bg-ivory p-7 shadow-card sm:p-10">
             <div className="max-w-xl">
               <Badge variant="default">How Morrow Works</Badge>
@@ -206,7 +202,6 @@ export const LandingPage = () => {
           </section>
         </main>
 
-        {/* Footer */}
         <footer className="border-t border-sand bg-ivory/60 py-8">
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-4 px-4 text-xs text-ink-secondary sm:flex-row sm:px-6 lg:px-10 xl:px-12">
             <div className="flex items-center gap-3">

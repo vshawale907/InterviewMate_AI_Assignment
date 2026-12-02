@@ -2,13 +2,9 @@ import mongoose from 'mongoose';
 import { EvaluationReport } from '../models/EvaluationReport.js';
 import { Interview } from '../models/Interview.js';
 
-/**
- * Get performance analytics overview for a user.
- */
 export async function getAnalyticsOverview(userId) {
   const uid = new mongoose.Types.ObjectId(userId);
 
-  // 1. Score over time (all evaluations, sorted chronologically)
   const scoreOverTime = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     { $sort: { createdAt: 1 } },
@@ -33,7 +29,6 @@ export async function getAnalyticsOverview(userId) {
     },
   ]);
 
-  // 2. Category-wise performance
   const categoryPerformance = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     {
@@ -71,7 +66,6 @@ export async function getAnalyticsOverview(userId) {
     { $sort: { avgScore: -1 } },
   ]);
 
-  // 3. Topic-wise performance (from questionEvaluations joined with questions and interviews)
   const topicPerformance = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     {
@@ -113,7 +107,6 @@ export async function getAnalyticsOverview(userId) {
     { $sort: { avgScore: -1 } },
   ]);
 
-  // 4. Completion statistics (created, in_progress, completed, evaluated)
   const completionAgg = await Interview.aggregate([
     { $match: { user: uid } },
     {
@@ -154,12 +147,10 @@ export async function getAnalyticsOverview(userId) {
     evaluatedTotal: completionMap.evaluated,
   };
 
-  // 5. Weak areas: lowest-scoring topics (sorted ascending by avgScore, tie-broken by higher count)
   const weakAreas = [...topicPerformance]
     .sort((a, b) => a.avgScore - b.avgScore || b.count - a.count)
     .slice(0, 5);
 
-  // 6. Criteria averages across all reports
   const criteriaAvg = await EvaluationReport.aggregate([
     { $match: { user: uid } },
     {

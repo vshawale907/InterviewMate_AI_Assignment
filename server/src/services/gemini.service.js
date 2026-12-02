@@ -85,11 +85,6 @@ const mapHttpError = async (response) => {
 const normalizeModelName = (model = '') =>
   String(model).trim().replace(/^models\//i, '');
 
-/**
- * Calls Google Gemini with a prompt, enforces JSON-only output, strips code fences,
- * validates the parsed payload, and retries up to maxRetries on transient or format errors.
- * Falls back across configured GEMINI_FALLBACK_MODELS if a model is overloaded/unavailable.
- */
 export const generateJsonFromGemini = async ({
   prompt,
   systemInstruction = '',
@@ -170,7 +165,6 @@ export const generateJsonFromGemini = async ({
         if (!response.ok) {
           const mapped = await mapHttpError(response);
           lastError = mapped.error;
-          // If a fallback model is configured and this model is unavailable/overloaded/rate-limited, fail over immediately
           if (
             hasMoreModels &&
             (response.status === 503 || response.status === 429 || response.status === 404)
@@ -248,7 +242,6 @@ export const generateJsonFromGemini = async ({
 
         if (err instanceof AppError) {
           lastError = err;
-          // Non-retryable client/config errors throw immediately unless fallback model is available for model-level 404/429
           if (err.statusCode === 503 || (err.statusCode === 502 && err.message.includes('API key'))) {
             throw err;
           }

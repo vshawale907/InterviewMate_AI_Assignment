@@ -131,7 +131,6 @@ export const HistoryPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-serif text-3xl tracking-tight text-ink">Practice History</h2>
@@ -147,7 +146,6 @@ export const HistoryPage = () => {
           </Button>
         </div>
 
-        {/* Filter & Sort Controls */}
         <Card className="p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-ink-secondary">
@@ -220,7 +218,6 @@ export const HistoryPage = () => {
           </div>
         </Card>
 
-        {/* Content */}
         {loading ? (
           <Card className="space-y-3">
             {[0, 1, 2, 3, 4].map((idx) => (
@@ -259,7 +256,6 @@ export const HistoryPage = () => {
           />
         ) : (
           <Card className="overflow-hidden p-0">
-            {/* Desktop Table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-sand bg-oat/55 text-xs uppercase tracking-wider text-ink-secondary">
@@ -334,7 +330,6 @@ export const HistoryPage = () => {
               </table>
             </div>
 
-            {/* Mobile Cards */}
             <div className="divide-y divide-sand md:hidden">
               {interviews.map((item) => {
                 const isFinished = item.status === 'completed' || item.status === 'evaluated';
@@ -378,7 +373,6 @@ export const HistoryPage = () => {
               })}
             </div>
 
-            {/* Pagination Footer */}
             <div className="flex flex-col items-center justify-between gap-3 border-t border-sand bg-cream/60 px-5 py-3.5 sm:flex-row">
               <p className="text-xs text-ink-secondary">
                 Showing page <span className="font-semibold text-ink">{pagination.page}</span> of{' '}

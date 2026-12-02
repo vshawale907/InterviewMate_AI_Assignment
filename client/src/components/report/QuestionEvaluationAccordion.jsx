@@ -91,7 +91,6 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                     className="overflow-hidden border-t border-sand"
                   >
                     <div className="space-y-5 px-5 py-5">
-                      {/* Full Question */}
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                           Question
@@ -101,7 +100,6 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                         </p>
                       </div>
 
-                      {/* Candidate Answer */}
                       <div className="rounded-[12px] border border-sand bg-cream/70 p-4">
                         <div className="flex items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
@@ -121,7 +119,6 @@ export const QuestionEvaluationAccordion = ({ items = [] }) => {
                         </p>
                       </div>
 
-                      {/* Evaluation Criteria & Feedback */}
                       {evaluation ? (
                         <>
                           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">

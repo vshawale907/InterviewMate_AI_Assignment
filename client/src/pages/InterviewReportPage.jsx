@@ -236,7 +236,6 @@ export const InterviewReportPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        {/* Header & Overall Score */}
         <Card className="p-6 sm:p-8">
           <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
             <div className="flex flex-col items-center gap-6 sm:flex-row">
@@ -288,7 +287,6 @@ export const InterviewReportPage = () => {
           </div>
         </Card>
 
-        {/* Criteria Radar Chart */}
         <Card>
           <div className="mb-5 flex items-center gap-2.5">
             <TrendingUp className="h-4 w-4 text-terracotta" />
@@ -297,7 +295,6 @@ export const InterviewReportPage = () => {
           <CriteriaRadarChart criteriaScores={report.criteriaScores} />
         </Card>
 
-        {/* Strengths & Areas for Improvement */}
         <div className="grid gap-6 md:grid-cols-2">
           <Card className="border-sage/30 bg-sage-soft/35">
             <h3 className="text-base font-semibold text-sage-deep">What Went Well</h3>
@@ -326,7 +323,6 @@ export const InterviewReportPage = () => {
           </Card>
         </div>
 
-        {/* Recommended Topics */}
         {report.recommendedTopics?.length > 0 ? (
           <Card>
             <div className="mb-3 flex items-center gap-2">
@@ -343,7 +339,6 @@ export const InterviewReportPage = () => {
           </Card>
         ) : null}
 
-        {/* Question-Wise Accordion */}
         <QuestionEvaluationAccordion items={items} />
       </div>
     </PageTransition>

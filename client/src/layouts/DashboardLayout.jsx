@@ -115,7 +115,6 @@ export const DashboardLayout = () => {
 
   return (
     <div className="flex min-h-screen bg-cream text-ink">
-      {/* Desktop & Tablet Collapsible Sidebar */}
       <aside
         className={cn(
           'hidden md:flex md:flex-col md:shrink-0 border-r border-sand bg-ivory transition-all duration-200',
@@ -177,7 +176,6 @@ export const DashboardLayout = () => {
         </div>
       </aside>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileDrawerOpen ? (
           <div className="fixed inset-0 z-50 flex md:hidden">
@@ -225,9 +223,7 @@ export const DashboardLayout = () => {
         ) : null}
       </AnimatePresence>
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Topbar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-sand bg-cream/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -245,7 +241,6 @@ export const DashboardLayout = () => {
             </div>
           </div>
 
-          {/* User Menu */}
           <div className="relative" ref={userMenuRef}>
             <button
               type="button"
@@ -317,7 +312,6 @@ export const DashboardLayout = () => {
           </div>
         </header>
 
-        {/* Page Container */}
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
           <Outlet />
         </main>
