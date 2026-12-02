@@ -2,8 +2,8 @@
 
 This guide walks through deploying **InterviewMate AI** across:
 - **Database**: MongoDB Atlas (M0 Free Tier)
-- **Backend API**: Render or Railway (`interviewmate-ai/server`)
-- **Frontend SPA**: Vercel or Netlify (`interviewmate-ai/client`)
+- **Backend API**: Render or Railway (`server`)
+- **Frontend SPA**: Vercel or Netlify (`client`)
 
 ---
 
@@ -24,7 +24,7 @@ This guide walks through deploying **InterviewMate AI** across:
 ### Render Web Service Setup
 1. Create a **New Web Service** connected to your GitHub repository.
 2. Configure build settings:
-   - **Root Directory**: `interviewmate-ai/server`
+   - **Root Directory**: `server`
    - **Runtime**: `Node`
    - **Build Command**: `npm install`
    - **Start Command**: `npm start`
@@ -40,13 +40,14 @@ This guide walks through deploying **InterviewMate AI** across:
 | `JWT_EXPIRES_IN` | `7d` | Token lifetime |
 | `CLIENT_URL` | `https://your-app.vercel.app` | Exact deployed frontend URL (comma-separated if multiple; no wildcard `*`) |
 | `GEMINI_API_KEY` | `<your-gemini-key>` | From Google AI Studio |
-| `GEMINI_MODEL` | `gemini-3.8-flash` | Required model identifier |
+| `GEMINI_MODEL` | `gemini-3.6-flash` | Required primary model identifier |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash,gemini-3-flash-preview,gemini-3.8-flash` | Optional automatic failover models |
 | `GEMINI_TIMEOUT_MS` | `45000` | Gives Gemini sufficient headroom for 10–20 question batches |
 
 4. Deploy and confirm `GET https://<your-backend-url>/api/health` returns:
    `{ "success": true, "data": { "status": "ok", "database": "connected" } }`.
 
-*(For Railway: create a New Project -> Deploy from GitHub -> set Root Directory to `interviewmate-ai/server`, Start Command `npm start`, and add the same environment variables.)*
+*(For Railway: create a New Project -> Deploy from GitHub -> set Root Directory to `server`, Start Command `npm start`, and add the same environment variables.)*
 
 ---
 
@@ -58,7 +59,7 @@ SPA fallback routing is pre-configured for both providers:
 
 ### Option A: Vercel
 1. Import the GitHub repository in [Vercel](https://vercel.com/).
-2. Set **Root Directory** to `interviewmate-ai/client`.
+2. Set **Root Directory** to `client`.
 3. Verify settings (auto-detected via Vite):
    - **Framework Preset**: `Vite`
    - **Build Command**: `npm run build`
@@ -74,9 +75,9 @@ SPA fallback routing is pre-configured for both providers:
 ### Option B: Netlify
 1. Click **Add new site -> Import an existing project** in [Netlify](https://www.netlify.com/).
 2. Set:
-   - **Base directory**: `interviewmate-ai/client`
+   - **Base directory**: `client`
    - **Build command**: `npm run build`
-   - **Publish directory**: `interviewmate-ai/client/dist`
+   - **Publish directory**: `client/dist`
 3. Add Environment Variable:
    - `VITE_API_URL=https://<your-backend-url>/api`
 4. Deploy.

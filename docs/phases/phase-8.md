@@ -70,12 +70,12 @@ interviewmate-ai/
 ## 3. How to Verify Phase 8
 1. **Run Backend Integration Tests**:
    ```bash
-   npm test --prefix interviewmate-ai/server
+   npm test --prefix server
    ```
    Confirm all 13 tests in `tests/api.test.js` pass.
 2. **Build Production Client**:
    ```bash
-   npm run build --prefix interviewmate-ai/client
+   npm run build --prefix client
    ```
    Confirm `vite build` exits with code `0` and generates `dist/` with `_redirects` copied into `dist/_redirects`.
 3. **Inspect Deployment & Docs**:

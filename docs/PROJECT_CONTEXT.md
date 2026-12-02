@@ -9,7 +9,7 @@ We are building **InterviewMate AI**, an AI-powered mock interview platform, in 
 
 ## Monorepo Structure
 ```
-interviewmate-ai/
+InterviewMate_AI_Assignment/
   client/src/{api,components,context,hooks,layouts,pages,routes,utils}
   server/src/{config,controllers,middleware,models,routes,services,utils,validators}
   docs/phases/   <- one summary file per phase
